@@ -1,24 +1,21 @@
 {
   "editor.wordWrap": "on",
   "editor.lineNumbers": "relative",
-  "window.zoomLevel": 0.1,
+  "window.zoomLevel": 0.5,
   "editor.minimap.showSlider": "always",
   "editor.tokenColorCustomizations": {
     "comments": {
       "fontStyle": "italic"
     }
   },
-  "windows.commandCenter": false,
   "window.menuBarVisibility": "compact",
-  // "workbench.activityBar.location": "top",
   "editor.formatOnType": true,
   "editor.formatOnSave": true,
-  "editor.codeActionOnSave": {},
   "files.autoSave": "onFocusChange",
   "editor.fontFamily": "'HackNerdFont', 'HackNerdFont', monospace",
-  "editor.fontSize": 14,
+  "editor.fontSize": 13,
   "terminal.integrated.fontFamily": "PlemolJP Console NF",
-  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.fontSize": 13,
   "editor.fontLigatures": true,
   "terminal.integrated.defaultProfile.linux": "bash",
   "terminal.integrated.defaultProfile.windows": "PowerShell",
@@ -42,15 +39,6 @@
       "icon": "terminal-powershell"
     }
   },
-  "[cpp]": {
-    "editor.defaultFormatter": "ms-vscode.cpptools"
-  },
-  "C_Cpp.clang_format_fallbackStyle": "Google",
-  "workbench.editor.Associations": {
-    "*.exe": "default"
-  },
-  "git.enableSmartCommit": true,
-  "git.autofetch": true,
   "github.copilot.enable": {
     "*": false,
     "plaintext": false,
@@ -58,10 +46,8 @@
     "scminput": false
   },
   "workbench.iconTheme": "symbols",
-  "workbench.colorTheme": "Pace Dark",
   "chat.viewSessions.orientation": "stacked",
   "workbench.activityBar.location": "top",
-  "codesnap.realLineNumbers": true,
-  "codesnap.showWindowTitle": true,
-  "editor.fontVariations": false
+  "editor.fontVariations": false,
+  "window.density.layout": "compact"
 }
