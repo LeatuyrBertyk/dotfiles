@@ -2,7 +2,9 @@
   "agent_servers": {
     "antigravity-acp": {
       "default_config_options": {
-        "mode": "yolo",
+        "thinking_level": "high",
+        "model": "gemini-4-neon",
+        "mode": "auto",
       },
       "type": "registry",
     },
@@ -15,8 +17,8 @@
     },
     "default_profile": "write",
     "tool_permissions": {
-      "default": "allow"
-    }
+      "default": "allow",
+    },
   },
   "cli_default_open_behavior": "existing_window",
   "icon_theme": "Symbols Icon Theme",
@@ -62,7 +64,7 @@
   },
   "project_panel": {
     "dock": "left",
-    "default_width": 50,
+    "default_width": 250,
     "hide_root": true,
     "auto_fold_dirs": false,
     "starts_open": true,
@@ -121,7 +123,7 @@
   "inline_code_actions": false,
   "lsp_document_colors": "none",
   "hover_popover_enabled": false,
-  "format_on_save": "off",
+  "format_on_save": "on",
   "autosave": {
     "after_delay": {
       "milliseconds": 1000,

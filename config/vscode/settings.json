@@ -49,5 +49,7 @@
   "chat.viewSessions.orientation": "stacked",
   "workbench.activityBar.location": "top",
   "editor.fontVariations": false,
-  "window.density.layout": "compact"
+  "window.density.layout": "compact",
+  "notebook.output.fontSize": 11,
+  "notebook.lineNumbers": "on"
 }
