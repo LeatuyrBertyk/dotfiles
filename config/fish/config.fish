@@ -31,37 +31,6 @@ alias drp "sudo docker run --name postgres-1 -v (pwd):/app -w /app -e POSTGRES_P
 alias dpsql "sudo docker exec -it postgres-1 psql -U postgres"
 alias rundpsql "sudo docker exec -i postgres-1 psql -U postgres -f"
 
-# hermes & 9router
-function hermes --wraps=hermes --description="Automatically start 9router when running Germes and stop it when exiting"
-    set -l router_pid ""
-
-    # Only start 9router if the post 20128 is not open
-    if not curl -s http://localhost:20128/v1/models >/dev/null 2>&1
-        env NODE_OPTIONS="--max-old-space-size=128" 9router --no-browser >/dev/null 2>&1 &
-        set router_pid $last_pid
-
-        # Wait for 9router to start and listen on port 20128
-        for i in (seq 1 20)
-            if curl -s http://localhost:20128/v1/models >/dev/null 2>&1
-                break
-            end
-            sleep 0.5
-        end
-    end
-
-    # Run the original hermes command with all passes arguments
-    command hermes $argv
-    set -l exit_status $status
-
-    # Automatically turn off 9router (and its child processes) when exiting Hermes
-    if test -n "$router_pid"
-        pkill -TERM -P $router_pid 2>/dev/null
-        kill -TERM $router_pid 2>/dev/null
-    end
-
-    return $exit_status
-end
-
 # command -qv nvim && alias vim nvim
 set -gx EDITOR nvim
 
