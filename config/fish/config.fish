@@ -74,3 +74,6 @@ set -gx FZF_DEFAULT_OPTS "
 
 # Hermes Agent command
 fish_add_path "$HOME/.local/bin"
+
+# Automatically show *.ipynb in Zed
+set -Ux LOCAL_NOTEBOOK_DEV 1

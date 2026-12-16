@@ -20,6 +20,10 @@
       "default": "allow",
     },
   },
+  "feature_flags": {
+    "notebooks": "on",
+    "tabular-data-preview": "on"
+  },
   "cli_default_open_behavior": "existing_window",
   "icon_theme": "Symbols Icon Theme",
   "theme": "Tokyo Night",
@@ -123,7 +127,7 @@
   "inline_code_actions": false,
   "lsp_document_colors": "none",
   "hover_popover_enabled": false,
-  "format_on_save": "on",
+  "format_on_save": "off",
   "autosave": {
     "after_delay": {
       "milliseconds": 1000,
