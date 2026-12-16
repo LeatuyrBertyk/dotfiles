@@ -4,6 +4,6 @@ function conda --wraps conda --description "Lazy-load conda"
     if set -q CONDA_ROOT
         set conda_root "$CONDA_ROOT"
     end
-    eval "$conda_root/bin/conda" "shell.fish" hook $argv 2>/dev/null | source
+    "$conda_root/bin/conda" "shell.fish" hook | source
     conda $argv
 end
