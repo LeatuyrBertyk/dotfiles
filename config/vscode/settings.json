@@ -15,7 +15,7 @@
   "editor.fontFamily": "'HackNerdFont', 'HackNerdFont', monospace",
   "editor.fontSize": 13,
   "terminal.integrated.fontFamily": "PlemolJP Console NF",
-  "terminal.integrated.fontSize": 13,
+  "terminal.integrated.fontSize": 15,
   "editor.fontLigatures": true,
   "terminal.integrated.defaultProfile.linux": "bash",
   "terminal.integrated.defaultProfile.windows": "PowerShell",
