@@ -103,7 +103,7 @@ First, make sure you have downloaded all required tools, packages, and dependenc
    cd ~/Documents/dotfiles/scripts/ &&
    chmod +x install-macos-linux.sh
    ```
-3. Stow all configuration into the system:
+3. Stow all configurations into the system:
    ```bash
    cd ~/Documents/dotfiles/scripts/ &&
    ./install-macos-linux.sh
@@ -117,7 +117,7 @@ First, make sure you have downloaded all required tools, packages, and dependenc
 
 After stowing the configuration, your **Fish** theme may appear very simple because the **Tide** plugin has not started. Follow the remaining steps below:
 
-4. Customize **Tide** theme:
+4. Customize the **Tide** theme:
    ```bash
    tide configure
    ```
@@ -125,10 +125,10 @@ After stowing the configuration, your **Fish** theme may appear very simple beca
    Choose the options you want at each step, then type `y` at the end to accept the changes. My theme choices were: `2 1 3 3 1 1 4 2 1 2 3 2 1 2`, followed by `y`.
 
 > [!TIP]
-> If you want to use `config/nvim-josean` as the default **Neovim** configuration, first rename `config/nvim` to another name (for example, `config/nvim-craftzdog`), rename `config/nvim-josean` to `config/nvim`, then stowing. Do the same for **Tmux** by renaming `config/tmux-josean`.
+> If you want to use `config/nvim-josean` as the default **Neovim** configuration, first rename `config/nvim` to another name (for example, `config/nvim-craftzdog`), rename `config/nvim-josean` to `config/nvim`, then stow it. Do the same for **Tmux** by renaming `config/tmux-josean`.
 
 > [!TIP]
-> Linux and macOS are ideal environments for coding. So for `C/C++` support in **Neovim**, you only need to type `:Mason`, search `clangd` and install it.
+> Linux and macOS are ideal environments for coding. So for `C/C++` support in **Neovim**, you only need to type `:Mason`, search for `clangd`, and install it.
 
 ### Optional setup for Kitty, Vim, VSCode, Zed, and zsh
 
@@ -150,14 +150,14 @@ These configurations are optional; use them only when the corresponding tools ar
 
    To enable plugins in **Vim**, download `vim-plug` using the command below:
    ```bash
-   curl -fLo ~/.vim/autoload/plug.vim --create-dirs \https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+   curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
    ```
 
    Then open **Vim** and type `:PlugInstall` to install all plugins listed in `config/vim/.vimrc.plug`. You may see an alert about a missing theme. Do not worry; press `Enter` to accept it, then reopen **Vim** and the theme will update.
 
 3. For **VSCode**:
 
-   **VSCode** will not apply new configuration if required extensions have not been installed, because the app does not have a mechanism to automatically install extensions referenced in `settings.json`. So after stowing `settings.json` for **VSCode**, run the following command:
+   **VSCode** will not apply the new configuration if the required extensions have not been installed, because the app does not have a mechanism to automatically install extensions referenced in `settings.json`. So after stowing `settings.json` for **VSCode**, run the following command:
 
    ```bash
    cd ~/Documents/dotfiles/scripts/ &&
@@ -171,15 +171,15 @@ These configurations are optional; use them only when the corresponding tools ar
 
 5. For **zsh**:
 
-   Download **Oh My Zsh** for plugin manager:
+   Download **Oh My Zsh** as a plugin manager:
    ```bash
    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
    ```
-   Download **Powerlevel10k** as **Zsh** theme:
+   Download **Powerlevel10k** as the **Zsh** theme:
    ```bash
    git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
    ```
-   Using command below to customize **Zsh** theme:
+   Use the command below to customize the **Zsh** theme:
    ```bash
    p10k configure
    ```
@@ -242,7 +242,7 @@ Copy-Item -Path "~/Documents/dotfiles/config/nvim/*" -Destination "$env:LOCALAPP
 ```
 
 > [!TIP]
-> If you want to use `config/nvim-josean` as the default **Neovim** configuration, first rename `config/nvim` to another name (for example, `config/nvim-craftzdog`), rename `config/nvim-josean` to `config/nvim`, then perform above step.
+> If you want to use `config/nvim-josean` as the default **Neovim** configuration, first rename `config/nvim` to another name (for example, `config/nvim-craftzdog`), rename `config/nvim-josean` to `config/nvim`, then perform the above step.
 
 The steps below are optional; use them only if you need `C/C++` support.
 
@@ -280,17 +280,17 @@ These configurations are optional.
 
    To enable plugins in **Vim**, download `vim-plug` using the command below:
    ```powershell
-   curl -fLo ~/.vim/autoload/plug.vim --create-dirs \https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+   curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
    ```
 
-   Then open **Vim** and type `:PlugInstall` to install all plugins listed in `config.vim/.vimrc.plug`. You may see an alert about a missing theme. Do not worry; press `Enter` to accept it, then reopen **Vim** and the theme will update.
+   Then open **Vim** and type `:PlugInstall` to install all plugins listed in `config/vim/.vimrc.plug`. You may see an alert about a missing theme. Do not worry; press `Enter` to accept it, then reopen **Vim** and the theme will update.
 
 2. For **VSCode**:
    ```powershell
    Copy-Item -Path "~/Documents/dotfiles/config/vscode/settings.json" -Destination "$env:APPDATA\Code\User\settings.json" -Force
    ```
 
-   However, **VSCode** will not apply new configuration if required extensions have not been installed, because the app does not have a mechanism to automatically install extensions referenced in `settings.json`. Follow the steps below:
+   However, **VSCode** will not apply the new configuration if the required extensions have not been installed, because the app does not have a mechanism to automatically install extensions referenced in `settings.json`. Follow the steps below:
    - Make the extension downloading script executable:
 
      Press `Win + r`, type `powershell`, and press `Enter`. Then run this command:
@@ -300,12 +300,12 @@ These configurations are optional.
 
      Type `Y` for all requirements.
 
-   - Run script to automatically install required extensions:
+   - Run the script to automatically install the required extensions:
 
      After completing the previous step, run the following command to execute `scripts/install-vscode-extensions-windows.ps1`:
      ```powershell
      cd ~/Documents/dotfiles/scripts/;
-     .\install-vscode-extensions.ps1
+     .\install-vscode-extensions-windows.ps1
      ```
 
 3. For **Zed**:
@@ -313,4 +313,4 @@ These configurations are optional.
    Copy-Item -Path "~/Documents/dotfiles/config/zed/settings.json" -Destination "$env:APPDATA\Zed\settings.json" -Force
    ```
 
-   You can swap the names of the two files in `config/zed/` so that the official configuration is in `settings.json`; do this before performing above step.
+   You can swap the names of the two files in `config/zed/` so that the official configuration is in `settings.json`; do this before performing the above step.
