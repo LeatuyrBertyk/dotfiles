@@ -28,6 +28,9 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 
 ## Requirements
 
+> [!TIP]
+> See [workflow/download.md](./workflow/download.md) for step-by-step commands to install all required tools, libraries, fonts, and plugin managers before setup.
+
 ### Shell setup (macOS & Linux)
 
 - Neovim >=**0.9.0** (built with **LuaJIT**)
@@ -314,3 +317,10 @@ These configurations are optional.
    ```
 
    You can swap the names of the two files in `config/zed/` so that the official configuration is in `settings.json`; do this before performing the above step.
+
+## Workflow & Keybindings
+
+After completing the setup, refer to the [workflow](./workflow/) guides:
+
+- [workflow/download.md](./workflow/download.md) - Step-by-step guide to install all required tools, libraries, fonts, and plugin managers.
+- [workflow/README.md](./workflow/README.md) - Keybindings reference and custom CLI utilities for **Fish**, **Tmux**, **Neovim**, `cap`, and `md`.
