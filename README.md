@@ -324,3 +324,7 @@ After completing the setup, refer to the [workflow](./workflow/) guides:
 
 - [workflow/download.md](./workflow/download.md) - Step-by-step guide to install all required tools, libraries, fonts, and plugin managers.
 - [workflow/README.md](./workflow/README.md) - Keybindings reference and custom CLI utilities for **Fish**, **Tmux**, **Neovim**, `cap`, and `md`.
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).
