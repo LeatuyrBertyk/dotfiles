@@ -1,7 +1,7 @@
 {
   "editor.wordWrap": "on",
   "editor.lineNumbers": "relative",
-  "window.zoomLevel": 0.5,
+  "window.zoomLevel": 1,
   "editor.minimap.showSlider": "always",
   "editor.tokenColorCustomizations": {
     "comments": {
@@ -51,5 +51,7 @@
   "editor.fontVariations": false,
   "window.density.layout": "compact",
   "notebook.output.fontSize": 11,
-  "notebook.lineNumbers": "on"
+  "notebook.lineNumbers": "on",
+  "markdown-preview-enhanced.previewTheme": "night.css",
+  "markdown-preview-enhanced.codeBlockTheme": "github-dark.css"
 }
