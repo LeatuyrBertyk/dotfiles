@@ -1,15 +1,20 @@
 {
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
   "agent_servers": {
     "antigravity-acp": {
-      "default_config_options": {
-        "thinking_level": "high",
-        "model": "gemini-4-neon",
-        "mode": "auto",
-      },
-      "type": "registry",
+      "type": "registry"
+    },
+    "claude-acp": {
+      "type": "registry"
     },
   },
   "agent": {
+    "dock": "right",
     "default_model": {
       "provider": "google",
       "model": "gemini-2.5-flash",
@@ -79,6 +84,7 @@
     },
   },
   "outline_panel": {
+    "dock": "left",
     "default_width": 300,
     "indent_guides": {
       "show": "never",
