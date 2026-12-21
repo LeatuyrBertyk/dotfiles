@@ -52,5 +52,6 @@
   "notebook.lineNumbers": "on",
   "markdown-preview-enhanced.previewTheme": "night.css",
   "markdown-preview-enhanced.codeBlockTheme": "github-dark.css",
-  "workbench.colorTheme": "Dark+"
+  "workbench.colorTheme": "Dark+",
+  "workbench.statusBar.visible": false
 }
