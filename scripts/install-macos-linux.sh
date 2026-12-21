@@ -13,6 +13,11 @@ stow -t ~ zsh
 echo "Linking with vscode..."
 stow -t ~/.config/Code/User vscode
 
+# For RSCode:
+# If not need, comment two lines below.
+echo "Linking with rscode..."
+stow -t ~/.rscode/User rscode
+
 # For global agent skills (Zed & Gemini/Antigravity):
 # Use hardlinks instead of symlinks so security hooks (view_file) do not block reading outside allowed paths.
 # If not need, comment the block below.
