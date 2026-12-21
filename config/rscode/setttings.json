@@ -1,0 +1,56 @@
+{
+  "editor.wordWrap": "on",
+  "editor.lineNumbers": "relative",
+  "editor.minimap.showSlider": "always",
+  "editor.tokenColorCustomizations": {
+    "comments": {
+      "fontStyle": "italic"
+    }
+  },
+  "window.menuBarVisibility": "compact",
+  "editor.formatOnType": true,
+  "editor.formatOnSave": true,
+  "files.autoSave": "onFocusChange",
+  "editor.fontFamily": "'HackNerdFont', 'HackNerdFont', monospace",
+  "editor.fontSize": 14,
+  "terminal.integrated.fontFamily": "PlemolJP Console NF",
+  "terminal.integrated.fontSize": 16,
+  "editor.fontLigatures": true,
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.profiles.linux": {
+    "bash": {
+      "path": "bash",
+      "icon": "terminal-bash"
+    },
+    "zsh": {
+      "path": "zsh"
+    },
+    "fish": {
+      "path": "fish"
+    },
+    "tmux": {
+      "path": "tmux",
+      "icon": "terminal-tmux"
+    },
+    "pwsh": {
+      "path": "pwsh",
+      "icon": "terminal-powershell"
+    }
+  },
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+  },
+  "workbench.iconTheme": "material-icon-theme",
+  "chat.viewSessions.orientation": "stacked",
+  "workbench.activityBar.location": "top",
+  "editor.fontVariations": false,
+  "notebook.output.fontSize": 13,
+  "notebook.lineNumbers": "on",
+  "markdown-preview-enhanced.previewTheme": "night.css",
+  "markdown-preview-enhanced.codeBlockTheme": "github-dark.css",
+  "workbench.colorTheme": "Dark+"
+}
