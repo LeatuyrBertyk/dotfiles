@@ -52,14 +52,7 @@
     "bindings": {
       "s": null,
       "space": null,
-      "space s f": "file_finder::Toggle"
-    }
-  },
-  {
-    "context": "VimControl && !menu || EmptyPane",
-    "bindings": {
-      "s": null,
-      "space": null,
+      "space s f": "file_finder::Toggle",
       "space s t": "terminal_panel::ToggleFocus",
       "space v t": "workspace::NewCenterTerminal"
     }
@@ -67,7 +60,7 @@
   {
     "context": "Terminal",
     "bindings": {
-      "space s t": "terminal_panel::ToggleFocus"
+      "ctrl-`": "terminal_panel::ToggleFocus"
     }
   }
 ]
