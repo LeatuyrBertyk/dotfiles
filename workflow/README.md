@@ -1,35 +1,46 @@
-# Workflow & Keybindings reference
+# Workflow, Keybindings & Integrations Reference
 
-A concise reference for the keyboard shortcuts, navigation patterns, and custom CLI utilities configured in this dotfiles repository for macOS and Linux.
+A complete reference for keyboard shortcuts, custom CLI utilities, secrets management, third-party service integrations (**GitHub**, **Notion**, **Google Drive**), and AI agent skills configured in this dotfiles repository for macOS and Linux.
 
 > [!NOTE]
 > **Notation conventions:**
 > - <kbd>Ctrl</kbd> + <kbd>t</kbd> <kbd>c</kbd> means press <kbd>Ctrl</kbd> + <kbd>t</kbd>, release both keys, then press <kbd>c</kbd>.
 > - In Tmux, the prefix key is remapped from <kbd>Ctrl</kbd> + <kbd>b</kbd> to <kbd>Ctrl</kbd> + <kbd>t</kbd> (`<Prefix>`).
-> - In Neovim, the leader key is <kbd>Space</kbd> (`<Leader>`).
+> - In Neovim and Zed (Vim mode), the leader key is <kbd>Space</kbd> (`<Leader>`).
 
 ## Contents
 
-- [Fish Shell](#fish-shell)
+- [Fish shell](#fish-shell)
 - [Tmux](#tmux)
 - [Neovim](#neovim)
+- [Zed](#zed)
 - [Custom CLI utilities](#custom-cli-utilities)
-- [Secrets & environment variables](#secrets--environment-variables)
+- [Secrets & Environment variables](#secrets--environment-variables)
+- [Service integrations setup](#service-integrations-setup)
+  - [GitHub configuration](#github-configuration)
+  - [Notion configuration](#notion-configuration)
+  - [Google Drive configuration](#google-drive-configuration)
+- [AI agent skills & Academic sync workflow](#ai-agent-skills--academic-sync-workflow)
+
+---
 
 ## Fish shell
 
-Interactive fuzzy finding is powered by `fzf`, with reverse layout, inline status, and multi-select enabled by default.
+Interactive fuzzy finding is powered by `fzf` (`fzf.fish`), with reverse layout, inline status, and multi-select enabled by default (see [config.fish](../config/fish/config.fish) and [fish_user_key_bindings.fish](../config/fish/functions/fish_user_key_bindings.fish)).
 
 | Shortcut | Action | Notes |
 | :--- | :--- | :--- |
 | <kbd>Ctrl</kbd> + <kbd>o</kbd> | Fuzzy-find files in the current directory | Composable mid-command with tools such as `nvim`, `cd`, or `mv` |
+| <kbd>Ctrl</kbd> + <kbd>f</kbd> | Fuzzy-jump to a project or config directory | Searches `~/.config`, `ghq` repositories, local subdirectories, and `~/Developments` |
 | <kbd>Ctrl</kbd> + <kbd>r</kbd> | Fuzzy-search command history | Inserts the selected command into the prompt |
 | <kbd>Ctrl</kbd> + <kbd>d</kbd> / <kbd>Ctrl</kbd> + <kbd>u</kbd> | Page down / up inside `fzf` | Navigates long result lists quickly |
 | <kbd>Alt</kbd> + <kbd>j</kbd> / <kbd>Alt</kbd> + <kbd>k</kbd> | Scroll the `fzf` preview pane down / up | Useful when inspecting files before opening |
 
+---
+
 ## Tmux
 
-All bindings below use `<Prefix>` = <kbd>Ctrl</kbd> + <kbd>t</kbd> (configured in [tmux.conf](../config/tmux/tmux.conf)).
+All bindings below use `<Prefix>` = <kbd>Ctrl</kbd> + <kbd>t</kbd> (configured in [tmux.conf](../config/tmux/tmux.conf) and [utility.conf](../config/tmux/utility.conf)).
 
 ### Window management
 
@@ -41,7 +52,7 @@ All bindings below use `<Prefix>` = <kbd>Ctrl</kbd> + <kbd>t</kbd> (configured i
 | `<Prefix>` <kbd>0</kbd>–<kbd>9</kbd> | Jump directly to a window by its index |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Reorder the current window left or right |
 
-### Pane management
+### Pane management & popups
 
 | Shortcut | Action |
 | :--- | :--- |
@@ -49,7 +60,11 @@ All bindings below use `<Prefix>` = <kbd>Ctrl</kbd> + <kbd>t</kbd> (configured i
 | `<Prefix>` <kbd>-</kbd> | Split pane horizontally (top and bottom) |
 | `<Prefix>` <kbd>h</kbd> / <kbd>j</kbd> / <kbd>k</kbd> / <kbd>l</kbd> | Move focus to the left / down / up / right pane |
 | `<Prefix>` <kbd>e</kbd> | Close all panes except the active pane |
+| `<Prefix>` <kbd>g</kbd> | Open `lazygit` in a floating popup (`80% × 80%`) for the current directory |
+| `<Prefix>` <kbd>y</kbd> | Toggle a persistent Claude Code popup session scoped to the current directory |
 | `<Prefix>` <kbd>r</kbd> | Reload `tmux.conf` without restarting Tmux |
+
+---
 
 ## Neovim
 
@@ -94,9 +109,30 @@ Keybindings below are configured for **Normal** mode unless otherwise noted (see
 | <kbd>gg</kbd> | Normal | Jump to the beginning of the file |
 | <kbd>Shift</kbd> + <kbd>g</kbd> | Normal | Jump to the end of the file |
 
+---
+
+## Zed
+
+Zed runs with Vim mode enabled and mirrors Neovim's split and navigation habits (see [keymap.json](../config/zed/keymap.json) and [settings.json](../config/zed/settings.json)).
+
+| Shortcut | Mode / Context | Action |
+| :--- | :--- | :--- |
+| <kbd>s</kbd><kbd>s</kbd> / <kbd>s</kbd><kbd>v</kbd> | Normal | Split pane horizontally (down) / vertically (right) |
+| <kbd>s</kbd><kbd>h</kbd> / <kbd>s</kbd><kbd>j</kbd> / <kbd>s</kbd><kbd>k</kbd> / <kbd>s</kbd><kbd>l</kbd> | Normal | Move focus to the left / down / up / right pane |
+| <kbd>Space</kbd> <kbd>e</kbd> / <kbd>s</kbd><kbd>f</kbd> | Normal / Project Panel | Toggle focus on the Project Panel |
+| <kbd>Space</kbd> <kbd>s</kbd><kbd>f</kbd> / <kbd>;</kbd><kbd>f</kbd> | Normal / Empty Pane | Open File Finder |
+| <kbd>;</kbd><kbd>r</kbd> | Normal | Deploy workspace search |
+| <kbd>;</kbd><kbd>e</kbd> / <kbd>;</kbd><kbd>s</kbd> / <kbd>;</kbd><kbd>t</kbd> | Normal | Open Diagnostics / Outline / Command Palette |
+| <kbd>\\</kbd><kbd>\\</kbd> | Normal | Toggle Tab Switcher |
+| <kbd>Space</kbd> <kbd>s</kbd><kbd>t</kbd> / <kbd>Ctrl</kbd> + <kbd>\`</kbd> | Normal / Terminal | Toggle integrated Terminal Panel |
+| <kbd>Space</kbd> <kbd>v</kbd><kbd>t</kbd> | Normal / Empty Pane | Open a new center terminal tab |
+| <kbd>Shift</kbd> + <kbd>j</kbd> / <kbd>k</kbd> | Visual | Move selected lines down / up |
+
+---
+
 ## Custom CLI utilities
 
-These helpers are defined as autoloaded Fish functions under [config/fish/functions/](../config/fish/functions/).
+These helpers are autoloaded Fish functions under [config/fish/functions/](../config/fish/functions/).
 
 ### Source code snapshots (`cap`)
 
@@ -118,7 +154,7 @@ cap main.cpp --theme Nord --highlight-lines "10-15"
 
 ### Live Markdown-to-PDF preview (`md`)
 
-Compiles a Markdown document to PDF via `pandoc` + `xelatex` (3 cm margins, Arial font), opens the generated PDF in `evince`, and watches the file with `watchexec` to recompile and refresh the preview automatically on every save.
+Compiles a Markdown document to PDF via `pandoc` + `xelatex` (3 cm margins, **DejaVu Serif / DejaVu Sans / DejaVu Sans Mono** fonts for full Vietnamese Unicode support), opens the generated PDF in `evince`, and watches the file with `watchexec` to recompile automatically on every save.
 
 ```fish
 md <file.md> [extra_pandoc_flags]
@@ -129,11 +165,27 @@ md <file.md> [extra_pandoc_flags]
 ```fish
 # Build report.pdf and keep it synced on save
 md report.md
+
+# Include a table of contents and colored links
+md report.md --toc -V colorlinks=true
 ```
 
 Press <kbd>Ctrl</kbd> + <kbd>c</kbd> in the terminal to stop watching and automatically close the preview window.
 
-## Secrets & environment variables
+> [!NOTE]
+> The default DejaVu font stack (`DejaVu Serif`, `DejaVu Sans`, `DejaVu Sans Mono`) matches [hcmus-report-workflow](../config/agents-skills/hcmus-report-workflow/SKILL.md). Ensure `fonts-dejavu` is installed on Linux (see [download.md](./download.md#fonts)).
+
+### Network & VPN diagnostics (`ipmac`)
+
+Displays your Wi-Fi interface's permanent and virtual MAC addresses, LAN IP, real public IP, and active WireGuard VPN IP (Linux `nmcli`).
+
+```fish
+ipmac
+```
+
+---
+
+## Secrets & Environment variables
 
 API keys and tokens are kept **outside** the Git repository in `~/.config/secrets.env` (using the tracked [secrets.env.example](../secrets.env.example) template) so dotfiles can be pushed safely to public repositories.
 
@@ -153,7 +205,7 @@ You do not need to export variables manually on every startup:
 
 - **Fish shell** ([config.fish](../config/fish/config.fish)): automatically sources `~/.config/secrets.env` whenever a new Fish session starts.
 - **Zsh** ([.zshrc](../config/zsh/.zshrc)): automatically sources `~/.config/secrets.env` whenever a new Zsh session starts.
-- **Zed MCP (`context_servers`)** ([settings.json](../config/zed/settings.json)): loads `~/.config/secrets.env` via `sh -c` before executing each MCP server (`github`, `notion`), so tokens work even when Zed is launched from a desktop icon or dock.
+- **Zed MCP (`context_servers`)** ([settings.json](../config/zed/settings.json)): loads `~/.config/secrets.env` via `sh -c` before executing each MCP server (`github`, `notion`), so tokens work even when Zed is launched from a desktop launcher or dock.
 
 ### 3. Adding and exporting new API keys
 
@@ -184,7 +236,7 @@ source ~/.config/secrets.env
 
 ### 4. Using a secret in a new Zed MCP server
 
-Reference the variable inside `config/zed/settings.json` without hardcoding the key:
+Reference the variable inside [config/zed/settings.json](../config/zed/settings.json) without hardcoding the key:
 
 ```json
 "context_servers": {
@@ -205,9 +257,285 @@ Check whether a variable is loaded without printing the secret to your screen:
 ```fish
 # Fish
 set -q GITHUB_PERSONAL_ACCESS_TOKEN; and echo "Loaded"; or echo "Missing"
+set -q NOTION_TOKEN; and echo "Loaded"; or echo "Missing"
 ```
 
 ```bash
 # Zsh / Bash
 [ -n "$GITHUB_PERSONAL_ACCESS_TOKEN" ] && echo "Loaded" || echo "Missing"
+[ -n "$NOTION_TOKEN" ] && echo "Loaded" || echo "Missing"
 ```
+
+---
+
+## Service integrations setup
+
+Follow the three guides below to connect **GitHub**, **Notion**, and **Google Drive** for seamless CLI, editor (Zed), and AI agent workflows. Ensure the prerequisite tools (`git`, `gh`, `node`/`npx`, `rclone`) are installed first (see [download.md](./download.md)).
+
+### GitHub configuration
+
+This setup configures Git authentication for pushing code, global Git ignore rules, and a Personal Access Token (PAT) for the GitHub MCP server.
+
+#### Step 1: Configure Git identity & SSH / CLI authentication
+
+1. Set your global Git identity:
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   git config --global init.defaultBranch main
+   ```
+2. Authenticate using **GitHub CLI** (recommended — handles SSH or HTTPS automatically):
+   ```bash
+   gh auth login
+   ```
+   Choose **GitHub.com** → **SSH** (or HTTPS) → **Login with a web browser** and follow the prompt.
+3. *(Alternative: Manual SSH key)* Generate an Ed25519 key and register it on GitHub:
+   ```bash
+   ssh-keygen -t ed25519 -C "you@example.com"
+   eval "$(ssh-agent -s)"
+   ssh-add ~/.ssh/id_ed25519
+   cat ~/.ssh/id_ed25519.pub
+   ```
+   Paste the public key into **GitHub → Settings → SSH and GPG keys → New SSH key**.
+
+> [!TIP]
+> Stowing `config/git` links [config/git/ignore](../config/git/ignore) to `~/.config/git/ignore`, which globally ignores `.agents/` and `/skills/` so local agent files are never committed accidentally.
+
+#### Step 2: Create a GitHub personal access token (PAT) for MCP
+
+1. Open **GitHub → Settings → Developer settings → Personal access tokens**:
+   - **Fine-grained token (recommended):** Click **Generate new token**, select the repositories you want the agent to access, and grant the minimum required repository permissions:
+     - **Metadata:** Read-only
+     - **Contents:** Read and write
+     - **Issues:** Read and write
+     - **Pull requests:** Read and write
+   - **Classic token (alternative):** Click **Generate new token (classic)** and enable the `repo` scope (plus `read:org` if working with organization repositories).
+2. Copy the generated token immediately (it is shown only once).
+
+#### Step 3: Save the token & connect Zed MCP
+
+1. Add the token to `~/.config/secrets.env`:
+   ```bash
+   export GITHUB_PERSONAL_ACCESS_TOKEN="github_pat_or_ghp_your_token_here"
+   ```
+2. Reload your shell (`source ~/.config/secrets.env`).
+3. In [config/zed/settings.json](../config/zed/settings.json), the `github` context server is preconfigured to load `~/.config/secrets.env` and start `@modelcontextprotocol/server-github` automatically via `npx`. Restart Zed (or restart MCP servers in the Agent Panel) to apply.
+
+#### Step 4: Verify GitHub setup
+
+```bash
+# Verify GitHub CLI & SSH authentication
+gh auth status
+ssh -T git@github.com
+
+# Verify MCP token is exported (without printing the secret)
+[ -n "$GITHUB_PERSONAL_ACCESS_TOKEN" ] && echo "GitHub PAT: Loaded" || echo "GitHub PAT: Missing"
+```
+
+---
+
+### Notion configuration
+
+This setup creates an Internal Integration for local MCP access (Zed and CLI agents), shares the target pages/databases properly, and optionally structures a 3-database academic workspace.
+
+#### Step 1: Create a Notion internal integration
+
+1. Go to [notion.so/profile/integrations](https://www.notion.so/profile/integrations) and click **+ New integration**.
+2. Fill in the basic settings:
+   - **Name:** e.g. `Dotfiles MCP Agent`
+   - **Associated workspace:** Select your target Notion workspace
+   - **Type:** `Internal`
+3. Under **Capabilities**, enable:
+   - **Content Capabilities:** `Read content`, `Update content`, `Insert content`
+   - **Comment Capabilities** *(optional)*: `Read comments`, `Insert comments`
+   - **User Capabilities** *(optional)*: `Read user information without email addresses`
+4. Click **Save**, then reveal and copy the **Internal Integration Secret** (starts with `ntn_...`).
+
+#### Step 2: Save the token to `~/.config/secrets.env`
+
+1. Open `~/.config/secrets.env` and set `NOTION_TOKEN`:
+   ```bash
+   export NOTION_TOKEN="ntn_your_notion_integration_secret_here"
+   ```
+2. Reload your shell:
+   ```bash
+   source ~/.config/secrets.env
+   ```
+
+#### Step 3: Connect the integration to your Notion pages & databases
+
+> [!IMPORTANT]
+> **Do not skip this step.** Notion internal integrations have zero workspace access by default. If you do not connect the integration to a page or database, every MCP query will return `404 object_not_found` or empty results.
+
+1. Open your top-level hub page in Notion (for example, your `hcmus-docs` home page). Sharing a parent page automatically grants access to all child pages and child databases nested inside it.
+2. Click the **`...`** menu in the top-right corner of the page.
+3. Hover over **Connections** → search for your integration name (`Dotfiles MCP Agent`) → click **Confirm**.
+
+#### Step 4: Configure the Notion MCP server
+
+- **Zed** ([config/zed/settings.json](../config/zed/settings.json)): Preconfigured to run `@notionhq/notion-mcp-server@2.6.2` (version-pinned for stability) using `NOTION_TOKEN` directly from `~/.config/secrets.env`. Restart Zed or reconnect the `notion` MCP server in the Agent Panel.
+- **Antigravity / Hosted Notion MCP:** If using the built-in Notion plugin (`notion_notion`), complete the browser OAuth authorization when prompted and select the pages/databases you want accessible.
+
+#### Step 5: Optional - Academic database schema (for `hcmus-report-workflow`)
+
+If you adopt the 3-way academic workflow ([hcmus-report-workflow](../config/agents-skills/hcmus-report-workflow/SKILL.md)), create a hub page containing three linked databases:
+
+| Database | Required Properties | Purpose |
+| :--- | :--- | :--- |
+| **Courses** | `Name` (Title), `Slug` (Text), `Code` (Text), `Semester` (Select), `Status` (Select) | Master course index; `Slug` must match the Git directory and Google Drive folder 1:1 |
+| **Weekly Notes** | `Title` (Title), `Course` (Relation → Courses), `Course Slug` (Rollup), `Week` (Number), `Type` (Select), `Date` (Date), `Synced` (Checkbox) | Raw in-class notes, instructor emphasis, and open questions; marked `Synced` after merging into `lecture-notes/main.md` |
+| **Tasks & Deliverables** | `Task` (Title), `Course` (Relation → Courses), `Course Slug` (Rollup), `Type` (Select), `Due` (Date), `Status` (Status), `Drive Export` (Text / URL) | Tracks labs, reports, and exams along with their exported Google Drive paths |
+
+To get a page or database ID, copy its Notion link (`https://www.notion.so/<workspace>/<Title>-<32-char-id>?v=...`) and extract the 32-character UUID, then update the pinned IDs in `config/agents-skills/hcmus-report-workflow/SKILL.md` for your own workspace.
+
+#### Step 6: Verify Notion setup
+
+Test your token directly against the Notion API (prints your integration bot name without exposing the token):
+
+```bash
+source ~/.config/secrets.env && \
+curl -sS https://api.notion.com/v1/users/me \
+  -H "Authorization: Bearer $NOTION_TOKEN" \
+  -H "Notion-Version: 2022-06-28" | grep -o '"name":"[^"]*"'
+```
+
+If it outputs `"name":"Dotfiles MCP Agent"` (your integration name), the token is valid. Then confirm the `notion` MCP server shows connected in Zed and can fetch a shared page.
+
+---
+
+### Google Drive configuration
+
+This repository uses **`rclone`** as the primary Google Drive engine for downloading slide decks and uploading compiled PDFs/reports.
+
+> [!TIP]
+> **Why `rclone` over shared-OAuth Drive CLIs?**
+> `rclone` supports concurrent multi-file transfers (`--transfers`), delta copies, and your own Google Cloud OAuth credentials—avoiding the `403 rateLimitExceeded` errors frequently triggered by shared OAuth quotas during batch slide downloads.
+
+#### Step 1: Configure the `gdrive:` remote with `rclone`
+
+Ensure `rclone` is installed (see [download.md](./download.md)), then run:
+
+```bash
+rclone config
+```
+
+Follow the interactive prompts:
+
+| Prompt | Recommended Input | Notes |
+| :--- | :--- | :--- |
+| `e/n/d/r/c/s/q>` | `n` | Create a new remote |
+| `name>` | `gdrive` | Must be named `gdrive` to match `hcmus-report-workflow` (`gdrive:hcmus-docs/...`) |
+| `Storage>` | `drive` | Google Drive backend |
+| `client_id>` | *(Enter or custom ID)* | Press Enter for default, or paste your own Google Cloud OAuth Client ID (see Step 2) |
+| `client_secret>` | *(Enter or custom secret)* | Press Enter for default, or paste your Client Secret |
+| `scope>` | `1` | Full access to all files, excluding Application Data Folder |
+| `service_account_file>` | *(Enter)* | Leave empty for personal OAuth |
+| `Edit advanced config?` | `n` | Default settings are optimal |
+| `Use web browser to automatically authenticate?` | `y` | Opens browser to sign in with Google and grant permission |
+| `Configure this as a Shared Drive (Team Drive)?` | `n` | Choose `y` only if targeting a Google Workspace Shared Drive |
+| `Keep this "gdrive" remote?` | `y` | Save remote, then enter `q` to exit |
+
+Restrict permissions on the generated `rclone.conf` (it stores OAuth refresh tokens and must **never** be committed to Git):
+
+```bash
+chmod 600 ~/.config/rclone/rclone.conf
+```
+
+#### Step 2: Optional - Create a custom Google Cloud OAuth Client ID (recommended for heavy transfers)
+
+Using your own Google Cloud OAuth client eliminates shared-app throttling and dramatically improves reliability:
+
+1. Open [console.cloud.google.com](https://console.cloud.google.com/) and create a new project (e.g., `rclone-gdrive`).
+2. Go to **APIs & Services → Library**, search for **Google Drive API**, and click **Enable**.
+3. Go to **APIs & Services → OAuth consent screen**:
+   - Choose **External** (or **Internal** for Workspace accounts) and enter an app name and your email.
+   - Under **Audience / Test users**, add your own Google email address.
+4. Go to **APIs & Services → Credentials → + Create Credentials → OAuth client ID**:
+   - Set **Application type** to **Desktop app** and click **Create**.
+   - Copy the generated **Client ID** and **Client Secret**.
+5. Run `rclone config` → `e` (Edit `gdrive`) → paste your `client_id` and `client_secret`, then re-authorize in the browser.
+
+#### Step 3: Organize folders with the 1:1 course slug convention
+
+Mirror your local Git repository directory names under `gdrive:hcmus-docs/` so scripts and skills work without directory scanning:
+
+```text
+gdrive:hcmus-docs/
+└── <course-name>/
+    ├── slides/          # Raw lecture PDFs/PPTX (kept out of Git)
+    ├── lecture-notes/   # Compiled main.pdf synced from Git
+    └── exports/         # Final report PDFs and standalone figures
+```
+
+Common `rclone` commands:
+
+```bash
+# List course folders on Google Drive
+rclone lsd gdrive:hcmus-docs
+
+# Pull raw slides into a temporary scratch directory (outside Git)
+rclone copy "gdrive:hcmus-docs/<course-name>/slides" "/tmp/<course-name>/slides" --transfers 4
+
+# Upload compiled lecture notes PDF to Google Drive
+rclone copy "<course-name>/lecture-notes/main.pdf" "gdrive:hcmus-docs/<course-name>/lecture-notes/"
+
+# Preview changes without transferring anything
+rclone copy --dry-run "<source>" "<destination>"
+```
+
+#### Step 4: Verify Google Drive setup
+
+```bash
+# 1. Confirm the remote name is registered
+rclone listremotes
+
+# 2. Verify OAuth token and check Drive quota
+rclone about gdrive:
+
+# 3. List top-level folders
+rclone lsd gdrive:
+```
+
+---
+
+## AI Agent skills & Academic sync workflow
+
+Reusable AI agent skills live in [config/agents-skills/](../config/agents-skills/) and are synchronized automatically by [scripts/install-macos-linux.sh](../scripts/install-macos-linux.sh).
+
+### How skills are installed
+
+Running `./scripts/install-macos-linux.sh` **hardlinks** every file under `config/agents-skills/` into both global agent skill directories:
+
+- `~/.agents/skills/` (Zed / general agent runners)
+- `~/.gemini/config/skills/` (Gemini / Antigravity CLI)
+
+> [!NOTE]
+> **Why hardlinks instead of symlinks?**
+> Agent file-reading security hooks may block symlinks whose target resolves outside the allowed directory tree. Hardlinks share the same inode with `config/agents-skills/` (so edits stay in sync) while appearing as regular files inside each target directory.
+>
+> If you add a new skill or replace a skill file with an editor that breaks hardlinks (via atomic save), re-run the `agents-skills` sync block in `./scripts/install-macos-linux.sh` to re-link both destinations.
+
+### Included skills
+
+| Skill | Source | Responsibility |
+| :--- | :--- | :--- |
+| **`academic-markdown-authoring`** | [SKILL.md](../config/agents-skills/academic-markdown-authoring/SKILL.md) | Enforces Pandoc/XeLaTeX-compatible spacing, English kebab-case heading IDs (`{#sec-...}`), externalized diagram assets under `assets/`, strict LaTeX math, and formal academic prose |
+| **`hcmus-report-workflow`** | [SKILL.md](../config/agents-skills/hcmus-report-workflow/SKILL.md) | Standardizes 3-way synchronization across **GitHub** (`hcmus-docs`), **Google Drive** (`gdrive:hcmus-docs`), and **Notion** (`Courses`, `Weekly Notes`, `Tasks & Deliverables`) using a 1:1 `<course-name>` slug |
+
+### End-to-end 3-way sync overview
+
+```text
+Google Drive (gdrive:hcmus-docs/<course>/slides)  ──[rclone + pdftotext]──┐
+                                                                          ├──► Synthesize main.md
+Notion (Weekly Notes where Synced = false)        ──[Notion MCP]──────────┘     (academic-markdown-authoring)
+                                                                                       │
+                                                                               [pandoc + xelatex]
+                                                                                       ▼
+GitHub (hcmus-docs/<course>/lecture-notes/main.{md,pdf})  ◄─── Commit source & PDF ────┤
+Google Drive (gdrive:hcmus-docs/<course>/lecture-notes/)  ◄─── rclone copy main.pdf ───┤
+Notion (Weekly Notes → Synced = true; Tasks → Done)       ◄─── Notion MCP update ──────┘
+```
+
+**Core hygiene rules:**
+- **Keep raw binaries out of Git:** Raw lecture slides, textbooks, datasets, and LaTeX auxiliary files (`.aux`, `.log`, `.out`, `.toc`, `.fls`, `.fdb_latexmk`, `.synctex.gz`) stay in Google Drive or local scratch folders and are excluded via `.gitignore`.
+- **1:1 naming everywhere:** Use the exact same lowercase `kebab-case` `<course-name>` slug across the local Git directory, Google Drive folder, and Notion `Courses.Slug` property.

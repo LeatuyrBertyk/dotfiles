@@ -19,15 +19,16 @@ Every tool below is referenced directly by one or more configuration files in th
 
 | Category | Tools / Libraries | Referenced In |
 | :--- | :--- | :--- |
-| **Dotfiles & Build** | `git`, `curl`, `stow`, `gcc`/`g++`, `cmake`, `mise` | `scripts/install-macos-linux.sh`, `config/mise/config.toml`, `config/nvim/` |
+| **Dotfiles & Build** | `git`, `curl`, `stow`, `gcc`/`g++`, `cmake`, `mise` | `scripts/install-macos-linux.sh`, `config/mise/config.toml`, `config/nvim/`, `config/git/` |
 | **Terminals** | `kitty`, `ghostty` *(choose at least one)*; optional: `alacritty`, `wezterm`, `iTerm2`, Windows Terminal | `config/kitty/`, `config/ghostty/`, `config/alacritty/`, `config/wezterm/` |
 | **Shells** | `fish` *(default Linux/macOS)*, `zsh` *(optional)*, PowerShell 7 *(Windows)* | `config/fish/`, `config/zsh/`, `config/powershell/` |
 | **Multiplexer & TUI** | `tmux`, `tpm`, `lazygit`, `yazi` | `config/tmux/`, `config/lazygit/`, `config/fish/config.fish` |
 | **CLI Search & Utils** | `fzf`, `ripgrep`, `fd`, `eza`, `bat`, `ghq`, `zoxide` *(Zsh)* | `config/fish/`, `config/zsh/`, `config/nvim/` |
-| **Editors** | `neovim` (>= 0.9.0, LuaJIT); optional: `vim`, VSCode, Zed | `config/nvim/`, `config/vim/`, `config/vscode/`, `config/zed/` |
-| **Workflow Functions** | `silicon` (`cap`), `pandoc`, `xelatex`, `evince`, `watchexec` (`md`) | `config/fish/functions/cap.fish`, `config/fish/functions/md.fish` |
+| **Editors** | `neovim` (>= 0.9.0, LuaJIT); optional: `vim`, VSCode, Zed, RSCode | `config/nvim/`, `config/vim/`, `config/vscode/`, `config/zed/`, `config/rscode/` |
+| **Workflow & Publishing** | `silicon` (`cap`), `pandoc`, `xelatex`, `latexmk`, `typst`, `poppler-utils` (`pdftotext`, `pdfinfo`), `evince`, `watchexec` (`md`) | `config/fish/functions/`, `config/agents-skills/hcmus-report-workflow/` |
+| **Cloud & Integrations** | `rclone` (Google Drive), `gh` (GitHub CLI), `npx` / Node.js (Zed MCP servers: GitHub & Notion) | `config/zed/settings.json`, `config/agents-skills/hcmus-report-workflow/` |
 | **Runtimes (`mise`)** | `node`, `python`, `rust`, `ruby`, `bun`, `ghq` | `config/mise/config.toml` |
-| **Fonts** | BlexMono Nerd Font, PlemolJP Console NF, Hack Nerd Font | `kitty`, `ghostty`, `alacritty`, `wezterm`, `vscode`, `zed`, `cap.fish` |
+| **Fonts** | BlexMono Nerd Font, PlemolJP Console NF, Hack Nerd Font, DejaVu Serif/Sans/Mono *(Vietnamese PDF export)* | `kitty`, `ghostty`, `alacritty`, `wezterm`, `vscode`, `zed`, `cap.fish`, `md.fish`, `hcmus-report-workflow` |
 
 ---
 
@@ -94,13 +95,20 @@ After stowing `config/mise`, install all configured runtimes in one command:
   cargo install --locked yazi-fm yazi-cli
   ```
 
-### 5. Workflow utility dependencies (`cap` & `md`)
+### 5. Workflow, publishing & cloud sync dependencies (`cap`, `md`, `hcmus-report-workflow`)
 
-- **For `md` (live Markdown → PDF preview):**
+- **For `md` & academic PDF publishing (`pandoc`, `xelatex`, `latexmk`, `poppler-utils`, `typst`):**
   ```bash
-  sudo apt install -y pandoc texlive-xetex texlive-fonts-recommended texlive-latex-extra evince
-  cargo install --locked watchexec-cli
+  sudo apt install -y \
+    pandoc texlive-xetex texlive-fonts-recommended texlive-latex-extra latexmk \
+    poppler-utils fonts-dejavu evince
+  cargo install --locked watchexec-cli typst-cli
   ```
+- **For Google Drive & GitHub integrations (`rclone`, `gh`):**
+  ```bash
+  sudo apt install -y rclone gh
+  ```
+  *(If the Ubuntu repository version of `rclone` is outdated, install the latest release via `sudo -v && curl https://rclone.org/install.sh | sudo bash`.)*
 - **For `cap` (code screenshots via `silicon`):**
   ```bash
   sudo apt install -y libfreetype6-dev libfontconfig1-dev libxcb-shape0-dev libxcb-xfixes0-dev libharfbuzz-dev
@@ -128,9 +136,9 @@ Ensure [Homebrew](https://brew.sh/) and Xcode Command Line Tools (`xcode-select 
 brew install \
   git curl stow cmake mise \
   fish tmux neovim \
-  fzf ripgrep fd eza bat ghq \
-  lazygit yazi \
-  silicon pandoc watchexec
+  fzf ripgrep fd eza bat ghq gh \
+  lazygit yazi rclone \
+  silicon pandoc poppler typst watchexec
 ```
 
 After stowing `config/mise`, install all runtimes (`node`, `python`, `rust`, `ruby`, `bun`, `ghq`):
@@ -178,8 +186,8 @@ scoop install git curl neovim lazygit nodejs fzf ripgrep fd oh-my-posh
 Optional tools:
 
 ```powershell
-# Optional editors & terminals
-scoop install vim vscode wezterm alacritty
+# Optional editors, terminals & cloud/publishing tools
+scoop install vim vscode wezterm alacritty gh rclone pandoc typst poppler
 ```
 
 - **Zed (Windows):** Download from [zed.dev](https://zed.dev/).
@@ -205,9 +213,10 @@ Install the following Nerd Fonts so icons, statuslines, and `cap` screenshots re
 
 | Font | Used By | Source |
 | :--- | :--- | :--- |
-| **BlexMono Nerd Font** | Kitty, Ghostty | [Nerd Fonts Downloads](https://www.nerdfonts.com/font-downloads) |
+| **BlexMono Nerd Font** | Kitty, Ghostty, Zed terminal | [Nerd Fonts Downloads](https://www.nerdfonts.com/font-downloads) |
 | **PlemolJP Console NF** | Alacritty, WezTerm, VSCode terminal | [yuru7/PlemolJP Releases](https://github.com/yuru7/PlemolJP/releases) |
 | **Hack Nerd Font** | Zed, VSCode editor, `cap` (`silicon`), Windows | [Nerd Fonts Downloads](https://www.nerdfonts.com/font-downloads) |
+| **DejaVu Serif / Sans / Mono** | `md` (`md.fish`) & Pandoc + XeLaTeX academic PDFs (Vietnamese Unicode) | `sudo apt install fonts-dejavu` / [DejaVu Fonts](https://dejavu-fonts.github.io/) |
 
 - **Linux:** Extract `.ttf`/`.otf` files to `~/.local/share/fonts/` and refresh the font cache:
   ```bash
@@ -293,9 +302,9 @@ Referenced in shell aliases or custom keybindings, install only if you use them:
 Run a quick check on macOS / Linux before executing `scripts/install-macos-linux.sh`:
 
 ```bash
-for cmd in git stow fish tmux nvim fzf rg eza bat lazygit yazi mise; do
+for cmd in git gh stow fish tmux nvim fzf rg eza bat lazygit yazi mise rclone pandoc xelatex pdftotext typst; do
   printf "%-10s : %s\n" "$cmd" "$(command -v "$cmd" || echo 'MISSING')"
 done
 ```
 
-Once everything you need is installed, proceed to the setup steps in [README.md](../README.md#macos--linux-setup).
+Once everything you need is installed, proceed to the setup steps in [README.md](../README.md#macos--linux-setup), then configure GitHub, Notion, and Google Drive using [workflow/README.md](./README.md#service-integrations-setup).

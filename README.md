@@ -16,9 +16,11 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 - **Fish** - Default shell; convenient, but uses a unique configuration style.
 - **Neovim** - Default text editor; built around Lazy.nvim.
 - **Visual Studio Code** - Another code editor suitable for collaboration or large projects.
-- **Zed** - New AI code editor, suitable for **Quarto**.
-- **Git** - Project version control system.
-- **lazygit** - GUI Git manager.
+- **Zed** - Fast AI-native code editor with Vim mode, **Quarto** support, and MCP servers (**GitHub**, **Notion**).
+- **Git** & **GitHub CLI (`gh`)** - Version control and repository workflow.
+- **lazygit** - Terminal UI Git manager.
+- **rclone**, **Pandoc**, **XeLaTeX** & **Typst** - Cloud sync (**Google Drive**) and academic Markdown/LaTeX/Typst publishing.
+- **Global AI Agent Skills** (`config/agents-skills/`) - Reusable workflow skills synced to `~/.agents/skills` and `~/.gemini/config/skills`.
 
 **_Optional:_**
 
@@ -62,6 +64,10 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 - [zsh](https://github.com/ohmyzsh/ohmyzsh/wiki/Installing-ZSH) - Default Unix shell **_(optional)_**
 - [Eza](https://github.com/eza-community/eza) - `ls` replacement
 - [ghq](https://github.com/x-motemen/ghq) - Local Git repository organizer
+- [gh](https://cli.github.com/) - GitHub CLI **_(optional)_**
+- [rclone](https://rclone.org/) - Cloud storage sync for Google Drive **_(optional)_**
+- [Pandoc](https://pandoc.org/), **XeLaTeX**, [Typst](https://typst.app/) & `poppler-utils` - Academic document publishing **_(optional)_**
+- [mise](https://mise.jdx.dev/) - Polyglot runtime version manager (`node`, `python`, `rust`, `ruby`, `bun`, `ghq`)
 - [fzf](https://github.com/PatrickF1/fzf.fish) - Interactive filtering
 - [bat](https://github.com/sharkdp/bat) - Better `cat`
 - [curl](https://curl.se/) - Command-line tool for transferring data with URLs
@@ -113,7 +119,7 @@ First, make sure you have downloaded all required tools, packages, and dependenc
    ```
 
 > [!IMPORTANT]
-> You can edit `scripts/install-macos-linux.sh` to suit your needs before executing it. However, you should stow one terminal from `alacritty`, `ghostty`, `kitty`, or `wezterm`, as well as `fish`, `nvim`, and `tmux`, for a complete experience.
+> You can edit `scripts/install-macos-linux.sh` to suit your needs before executing it. By default, it stows terminal/shell/editor configs (including global Git ignore in `config/git/ignore`) and hardlinks global AI agent skills from `config/agents-skills/` into `~/.agents/skills` and `~/.gemini/config/skills`. At minimum, stow one terminal (`alacritty`, `ghostty`, `kitty`, or `wezterm`) together with `fish`, `nvim`, and `tmux` for a complete experience.
 
 > [!WARNING]
 > **GNU Stow** is sensitive, so make sure your personal system configuration files do not already exist before performing step 3 to prevent overwriting errors. Typically, those files do not exist on a first-time installation. If they do exist, back them up before running that command.
@@ -170,14 +176,14 @@ These configurations are optional; use them only when the corresponding tools ar
 
 4. For **Zed**:
 
-   You can swap the names of the two `.json` files in `config/zed/` so that the official configuration is in `settings.json`; do this before stowing.
+   You can swap the names of `settings.json` and `settings-backup.json` in `config/zed/` before stowing if you prefer the backup preset.
 
    To enable **Zed MCP servers** (`github`, `notion`) without storing API keys in Git, create `~/.config/secrets.env` from the template and fill in your tokens:
    ```bash
    cp ~/Documents/dotfiles/secrets.env.example ~/.config/secrets.env &&
    chmod 600 ~/.config/secrets.env
    ```
-   See [workflow/README.md#secrets--environment-variables](./workflow/README.md#secrets--environment-variables) for how secrets auto-load on every startup and how to export new keys.
+   Follow the step-by-step setup guides in [workflow/README.md](./workflow/README.md#service-integrations-setup) to configure **GitHub** (SSH/`gh` + PAT), **Notion** (Internal Integration + page Connections), and **Google Drive** (`rclone`).
 
 5. For **zsh**:
 
@@ -325,12 +331,12 @@ These configurations are optional.
 
    You can swap the names of the two files in `config/zed/` so that the official configuration is in `settings.json`; do this before performing the above step.
 
-## Workflow & Keybindings
+## Workflow, Keybindings & Integrations
 
 After completing the setup, refer to the [workflow](./workflow/) guides:
 
-- [workflow/download.md](./workflow/download.md) - Step-by-step guide to install all required tools, libraries, fonts, and plugin managers.
-- [workflow/README.md](./workflow/README.md) - Keybindings reference, custom CLI utilities (`cap`, `md`), and secrets/API key management for **Fish**, **Zsh**, **Tmux**, **Neovim**, and **Zed**.
+- [workflow/download.md](./workflow/download.md) - Step-by-step guide to install all required tools, cloud/publishing utilities (`rclone`, `gh`, `pandoc`, `xelatex`, `typst`, `poppler-utils`), fonts, and plugin managers.
+- [workflow/README.md](./workflow/README.md) - Keybindings reference (**Fish**, **Tmux**, **Neovim**, **Zed**), custom CLI utilities (`cap`, `md`, `ipmac`), secrets management, complete setup guides for **GitHub**, **Notion**, and **Google Drive**, and the **AI Agent Skills** 3-way sync workflow.
 
 ## License
 
