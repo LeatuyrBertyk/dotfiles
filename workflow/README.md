@@ -14,6 +14,7 @@ A concise reference for the keyboard shortcuts, navigation patterns, and custom 
 - [Tmux](#tmux)
 - [Neovim](#neovim)
 - [Custom CLI utilities](#custom-cli-utilities)
+- [Secrets & environment variables](#secrets--environment-variables)
 
 ## Fish shell
 
@@ -131,3 +132,82 @@ md report.md
 ```
 
 Press <kbd>Ctrl</kbd> + <kbd>c</kbd> in the terminal to stop watching and automatically close the preview window.
+
+## Secrets & environment variables
+
+API keys and tokens are kept **outside** the Git repository in `~/.config/secrets.env` (using the tracked [secrets.env.example](../secrets.env.example) template) so dotfiles can be pushed safely to public repositories.
+
+### 1. First-time setup
+
+```bash
+cp ~/Documents/dotfiles/secrets.env.example ~/.config/secrets.env
+chmod 600 ~/.config/secrets.env
+nvim ~/.config/secrets.env
+```
+
+Replace the placeholder values with your real tokens. `chmod 600` restricts read/write access to your user account only.
+
+### 2. Automatic loading on every run
+
+You do not need to export variables manually on every startup:
+
+- **Fish shell** ([config.fish](../config/fish/config.fish)): automatically sources `~/.config/secrets.env` whenever a new Fish session starts.
+- **Zsh** ([.zshrc](../config/zsh/.zshrc)): automatically sources `~/.config/secrets.env` whenever a new Zsh session starts.
+- **Zed MCP (`context_servers`)** ([settings.json](../config/zed/settings.json)): loads `~/.config/secrets.env` via `sh -c` before executing each MCP server (`github`, `notion`), so tokens work even when Zed is launched from a desktop icon or dock.
+
+### 3. Adding and exporting new API keys
+
+#### Permanent (recommended — auto-loaded on every run)
+
+Add an `export` line to `~/.config/secrets.env` (always use `export KEY="value"` syntax so it works identically in POSIX `sh`, Fish, Zsh, and Zed):
+
+```bash
+echo 'export NEW_SERVICE_API_KEY="your_secret_value"' >> ~/.config/secrets.env
+```
+
+Reload immediately in your currently open terminal without restarting:
+
+```bash
+# Fish or Zsh
+source ~/.config/secrets.env
+```
+
+*(For Zed, restart the MCP server from the Agent panel or reload Zed after updating `~/.config/secrets.env`.)*
+
+#### Temporary (current terminal session only)
+
+| Shell | Command |
+| :--- | :--- |
+| **Fish** | `set -gx MY_API_KEY "your_secret_value"` *(or `export MY_API_KEY="your_secret_value"`)* |
+| **Zsh / Bash** | `export MY_API_KEY="your_secret_value"` |
+| **PowerShell** | `$env:MY_API_KEY = "your_secret_value"` |
+
+### 4. Using a secret in a new Zed MCP server
+
+Reference the variable inside `config/zed/settings.json` without hardcoding the key:
+
+```json
+"context_servers": {
+  "my-mcp-server": {
+    "command": "sh",
+    "args": [
+      "-c",
+      ". \"$HOME/.config/secrets.env\" && exec npx -y @scope/my-mcp-server"
+    ]
+  }
+}
+```
+
+### 5. Verifying loaded variables safely
+
+Check whether a variable is loaded without printing the secret to your screen:
+
+```fish
+# Fish
+set -q GITHUB_PERSONAL_ACCESS_TOKEN; and echo "Loaded"; or echo "Missing"
+```
+
+```bash
+# Zsh / Bash
+[ -n "$GITHUB_PERSONAL_ACCESS_TOKEN" ] && echo "Loaded" || echo "Missing"
+```

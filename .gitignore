@@ -1,0 +1,6 @@
+# Local secrets & environment files
+secrets.env
+.env
+.env.*
+!*.example
+config/fish/config-local.fish

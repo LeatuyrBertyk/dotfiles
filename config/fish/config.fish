@@ -62,6 +62,11 @@ if test -f $LOCAL_CONFIG
     source $LOCAL_CONFIG
 end
 
+# Load local secrets (outside git)
+if test -f "$HOME/.config/secrets.env"
+    source "$HOME/.config/secrets.env"
+end
+
 set -gx FZF_DEFAULT_OPTS "
   --layout=reverse \
   --info=inline \

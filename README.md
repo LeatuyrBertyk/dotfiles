@@ -172,6 +172,13 @@ These configurations are optional; use them only when the corresponding tools ar
 
    You can swap the names of the two `.json` files in `config/zed/` so that the official configuration is in `settings.json`; do this before stowing.
 
+   To enable **Zed MCP servers** (`github`, `notion`) without storing API keys in Git, create `~/.config/secrets.env` from the template and fill in your tokens:
+   ```bash
+   cp ~/Documents/dotfiles/secrets.env.example ~/.config/secrets.env &&
+   chmod 600 ~/.config/secrets.env
+   ```
+   See [workflow/README.md#secrets--environment-variables](./workflow/README.md#secrets--environment-variables) for how secrets auto-load on every startup and how to export new keys.
+
 5. For **zsh**:
 
    Download **Oh My Zsh** as a plugin manager:
@@ -323,7 +330,7 @@ These configurations are optional.
 After completing the setup, refer to the [workflow](./workflow/) guides:
 
 - [workflow/download.md](./workflow/download.md) - Step-by-step guide to install all required tools, libraries, fonts, and plugin managers.
-- [workflow/README.md](./workflow/README.md) - Keybindings reference and custom CLI utilities for **Fish**, **Tmux**, **Neovim**, `cap`, and `md`.
+- [workflow/README.md](./workflow/README.md) - Keybindings reference, custom CLI utilities (`cap`, `md`), and secrets/API key management for **Fish**, **Zsh**, **Tmux**, **Neovim**, and **Zed**.
 
 ## License
 
