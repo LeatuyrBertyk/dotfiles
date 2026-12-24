@@ -157,7 +157,7 @@ You do not need to export variables manually on every startup:
 
 ### 3. Adding and exporting new API keys
 
-#### Permanent (recommended — auto-loaded on every run)
+#### Permanent (recommended - auto-loaded on every run)
 
 Add an `export` line to `~/.config/secrets.env` (always use `export KEY="value"` syntax so it works identically in POSIX `sh`, Fish, Zsh, and Zed):
 
