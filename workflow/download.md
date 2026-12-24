@@ -9,9 +9,9 @@ Install the tools, libraries, fonts, and plugin managers listed below **before**
 - [macOS (Homebrew)](#macos-homebrew)
 - [Windows (Scoop & PowerShell 7)](#windows-scoop--powershell-7)
 - [Fonts](#fonts)
-- [Shell & Multiplexer Plugin Managers](#shell--multiplexer-plugin-managers)
-- [Optional Tools & Extras](#optional-tools--extras)
-- [Verification Checklist](#verification-checklist)
+- [Shell & Multiplexer plugin managers](#shell--multiplexer-plugin-managers)
+- [Optional tools & Extras](#optional-tools--extras)
+- [Verification checklist](#verification-checklist)
 
 ## Tool Matrix
 
