@@ -185,7 +185,7 @@
       "command": "sh",
       "args": [
         "-c",
-        ". \"$HOME/.config/secrets.env\" && export OPENAPI_MCP_HEADERS=\"{\\\"Authorization\\\": \\\"Bearer $NOTION_TOKEN\\\", \\\"Notion-Version\\\": \\\"2022-06-28\\\"}\" && exec npx -y @notionhq/notion-mcp-server"
+        ". \"$HOME/.config/secrets.env\" && exec npx -y @notionhq/notion-mcp-server@2.6.2"
       ]
     }
   }
