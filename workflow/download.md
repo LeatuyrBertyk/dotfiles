@@ -23,7 +23,7 @@ Every tool below is referenced directly by one or more configuration files in th
 | **Terminals** | `kitty`, `ghostty` *(choose at least one)*; optional: `alacritty`, `wezterm`, `iTerm2`, Windows Terminal | `config/kitty/`, `config/ghostty/`, `config/alacritty/`, `config/wezterm/` |
 | **Shells** | `fish` *(default Linux/macOS)*, `zsh` *(optional)*, PowerShell 7 *(Windows)* | `config/fish/`, `config/zsh/`, `config/powershell/` |
 | **Multiplexer & TUI** | `tmux`, `tpm`, `lazygit`, `yazi` | `config/tmux/`, `config/lazygit/`, `config/fish/config.fish` |
-| **CLI Search & Utils** | `fzf`, `ripgrep`, `fd`, `eza`, `bat`, `ghq`, `zoxide` *(Zsh)* | `config/fish/`, `config/zsh/`, `config/nvim/` |
+| **CLI Search & Utils** | `fzf`, `ripgrep`, `fd`, `eza`, `bat`, `ghq`, `zoxide` *(Zsh)* | `config/fish/`, `config/zsh/`, `config/powershell/`, `config/nvim/` |
 | **Editors** | `neovim` (>= 0.9.0, LuaJIT); optional: `vim`, VSCode, Zed, RSCode | `config/nvim/`, `config/vim/`, `config/vscode/`, `config/zed/`, `config/rscode/` |
 | **Workflow & Publishing** | `silicon` (`cap`), `pandoc`, `xelatex`, `latexmk`, `typst`, `poppler-utils` (`pdftotext`, `pdfinfo`), `evince`, `watchexec` (`md`) | `config/fish/functions/`, `config/agents-skills/hcmus-report-workflow/` |
 | **Cloud & Integrations** | `rclone` (Google Drive), `gh` (GitHub CLI), `npx` / Node.js (Zed MCP servers: GitHub & Notion) | `config/zed/settings.json`, `config/agents-skills/hcmus-report-workflow/` |

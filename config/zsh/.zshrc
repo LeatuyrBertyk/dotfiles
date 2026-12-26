@@ -42,6 +42,11 @@ alias ls="eza --icons=always"
 alias tree="eza --tree --icons"
 alias treefull="eza --tree --icons --long"
 
+# Ripgrep (Better grep)
+if command -v rg >/dev/null 2>&1; then
+  alias grep="rg"
+fi
+
 # Zoxide (Better cd)
 eval "$(zoxide init zsh)"
 alias cd="z"

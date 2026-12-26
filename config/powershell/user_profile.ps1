@@ -21,7 +21,11 @@ $env:GIT_SSH = "C:\Windows\system32\OpenSSH\ssh.exe"
 # Alias
 Set-Alias ll ls
 Set-Alias g git
-Set-Alias grep findstr
+if (Get-Command rg -ErrorAction SilentlyContinue) {
+  Set-Alias grep rg
+} else {
+  Set-Alias grep findstr
+}
 Set-Alias tig 'C:\Program Files\Git\usr\bin\tig.exe'
 Set-Alias less 'C:\Program Files\Git\usr\bin\less.exe'
 

@@ -19,6 +19,7 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 - **Zed** - Fast AI-native code editor with Vim mode, **Quarto** support, and MCP servers (**GitHub**, **Notion**).
 - **Git** & **GitHub CLI (`gh`)** - Version control and repository workflow.
 - **lazygit** - Terminal UI Git manager.
+- **ripgrep (`rg`)** - Fast recursive text search tool (replaces `grep` in Fish, Zsh, and PowerShell, and powers Neovim Telescope live grep).
 - **rclone**, **Pandoc**, **XeLaTeX** & **Typst** - Cloud sync (**Google Drive**) and academic Markdown/LaTeX/Typst publishing.
 - **Global AI Agent Skills** (`config/agents-skills/`) - Reusable workflow skills synced to `~/.agents/skills` and `~/.gemini/config/skills`.
 
@@ -69,6 +70,7 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 - [Pandoc](https://pandoc.org/), **XeLaTeX**, [Typst](https://typst.app/) & `poppler-utils` - Academic document publishing **_(optional)_**
 - [mise](https://mise.jdx.dev/) - Polyglot runtime version manager (`node`, `python`, `rust`, `ruby`, `bun`, `ghq`)
 - [fzf](https://github.com/PatrickF1/fzf.fish) - Interactive filtering
+- [ripgrep](https://github.com/BurntSushi/ripgrep) - Fast `grep` replacement (aliased to `grep` in shell configs)
 - [bat](https://github.com/sharkdp/bat) - Better `cat`
 - [curl](https://curl.se/) - Command-line tool for transferring data with URLs
 
@@ -93,6 +95,7 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 - [PSReadLine](https://docs.microsoft.com/en-us/powershell/module/psreadline/) - Cmdlets for customizing the editing environment, used for autocompletion
 - [z](https://www.powershellgallery.com/packages/z) - Directory jumper
 - [PSFzf](https://github.com/kelleyma49/PSFzf) - Fuzzy finder
+- [ripgrep](https://github.com/BurntSushi/ripgrep) - Fast `grep` replacement (aliased to `grep` in PowerShell)
 - [curl](https://curl.se/) - Command-line tool for transferring data with URLs
 
 ## macOS & Linux setup
@@ -336,7 +339,7 @@ These configurations are optional.
 After completing the setup, refer to the [workflow](./workflow/) guides:
 
 - [workflow/download.md](./workflow/download.md) - Step-by-step guide to install all required tools, cloud/publishing utilities (`rclone`, `gh`, `pandoc`, `xelatex`, `typst`, `poppler-utils`), fonts, and plugin managers.
-- [workflow/README.md](./workflow/README.md) - Keybindings reference (**Fish**, **Tmux**, **Neovim**, **Zed**), custom CLI utilities (`cap`, `md`, `ipmac`), secrets management, complete setup guides for **GitHub**, **Notion**, and **Google Drive**, and the **AI Agent Skills** 3-way sync workflow.
+- [workflow/README.md](./workflow/README.md) - Keybindings & quick-use reference (**Fish**, **Tmux**, **Neovim**, **Zed**, **Lazygit**, **Ripgrep**), custom CLI utilities (`cap`, `md`, `ipmac`), secrets management, complete setup guides for **GitHub**, **Notion**, and **Google Drive**, and the **AI Agent Skills** 3-way sync workflow.
 
 ## License
 

@@ -14,6 +14,8 @@ A complete reference for keyboard shortcuts, custom CLI utilities, secrets manag
 - [Tmux](#tmux)
 - [Neovim](#neovim)
 - [Zed](#zed)
+- [Lazygit](#lazygit)
+- [Ripgrep](#ripgrep)
 - [Custom CLI utilities](#custom-cli-utilities)
 - [Secrets & Environment variables](#secrets--environment-variables)
 - [Service integrations setup](#service-integrations-setup)
@@ -127,6 +129,91 @@ Zed runs with Vim mode enabled and mirrors Neovim's split and navigation habits 
 | <kbd>Space</kbd> <kbd>s</kbd><kbd>t</kbd> / <kbd>Ctrl</kbd> + <kbd>\`</kbd> | Normal / Terminal | Toggle integrated Terminal Panel |
 | <kbd>Space</kbd> <kbd>v</kbd><kbd>t</kbd> | Normal / Empty Pane | Open a new center terminal tab |
 | <kbd>Shift</kbd> + <kbd>j</kbd> / <kbd>k</kbd> | Visual | Move selected lines down / up |
+
+---
+
+## Lazygit
+
+Launch `lazygit` from Fish with the `g` alias ([config.fish](../config/fish/config.fish)) or from anywhere in Tmux as a floating `80% × 80%` popup via `<Prefix>` <kbd>g</kbd> ([utility.conf](../config/tmux/utility.conf)). Custom behavior is defined in [config/lazygit/config.yml](../config/lazygit/config.yml) (`mouseEvents: false` for keyboard-first control and native text selection, plus <kbd>C</kbd> mapped to `git cz`).
+
+> [!TIP]
+> **Quick daily Git loop:**
+> 1. Open Lazygit (`g` in Fish or `<Prefix>` <kbd>g</kbd> in Tmux).
+> 2. In **Files** (<kbd>2</kbd>), press <kbd>Space</kbd> to stage individual files (or <kbd>a</kbd> to stage all). Press <kbd>Enter</kbd> on a file to stage specific hunks or lines.
+> 3. Press <kbd>c</kbd> to write a commit message (or <kbd>Shift</kbd> + <kbd>c</kbd> for Commitizen `git cz`).
+> 4. Press <kbd>Shift</kbd> + <kbd>p</kbd> (`P`) to push, or <kbd>p</kbd> to pull.
+
+### Navigation & Global
+
+| Shortcut | Action |
+| :--- | :--- |
+| <kbd>1</kbd>–<kbd>5</kbd> | Jump directly to panel: **1** Status, **2** Files, **3** Branches, **4** Commits, **5** Stash |
+| <kbd>h</kbd> / <kbd>l</kbd> | Switch to the previous / next panel |
+| <kbd>[</kbd> / <kbd>]</kbd> | Switch sub-tabs inside the active panel (e.g. Local Branches / Remotes / Tags) |
+| <kbd>j</kbd> / <kbd>k</kbd> | Move selection down / up |
+| <kbd>Enter</kbd> / <kbd>Esc</kbd> | Drill into selected item (hunks, commit files) / go back |
+| <kbd>/</kbd> | Filter items in the current panel |
+| <kbd>?</kbd> / <kbd>x</kbd> | Open keybindings help / contextual action menu |
+| <kbd>z</kbd> / <kbd>Ctrl</kbd> + <kbd>z</kbd> | Undo / redo the last Git action (uses reflog) |
+| <kbd>q</kbd> | Quit Lazygit |
+
+### Files, Staging & Sync
+
+| Shortcut | Context | Action |
+| :--- | :--- | :--- |
+| <kbd>Space</kbd> | Files / Hunks | Stage or unstage the selected file, hunk, or line |
+| <kbd>a</kbd> | Files | Stage or unstage all modified files |
+| <kbd>v</kbd> | File Diff | Toggle visual range selection to stage/discard multiple lines |
+| <kbd>d</kbd> | Files / Hunks | Discard changes (opens confirmation menu) |
+| <kbd>e</kbd> | Files | Open selected file in `$EDITOR` (`nvim`) |
+| <kbd>c</kbd> | Global | Commit staged changes (inline prompt) |
+| <kbd>Shift</kbd> + <kbd>c</kbd> (`C`) | Files | Commit with **Commitizen** (`git cz`, custom command in `config.yml`) |
+| <kbd>Shift</kbd> + <kbd>a</kbd> (`A`) | Files | Amend staged changes into the last commit |
+| <kbd>p</kbd> / <kbd>Shift</kbd> + <kbd>p</kbd> (`P`) | Global | Pull from / Push to remote |
+| <kbd>f</kbd> | Global | Fetch from remote |
+
+### Branches, Commits & Stash
+
+| Shortcut | Panel | Action |
+| :--- | :--- | :--- |
+| <kbd>n</kbd> | Branches (<kbd>3</kbd>) | Create a new branch from the current HEAD |
+| <kbd>Space</kbd> | Branches (<kbd>3</kbd>) | Checkout selected branch |
+| <kbd>Shift</kbd> + <kbd>m</kbd> (`M`) | Branches (<kbd>3</kbd>) | Merge selected branch into the current branch |
+| <kbd>r</kbd> | Branches (<kbd>3</kbd>) | Rebase current branch onto the selected branch |
+| <kbd>d</kbd> | Branches (<kbd>3</kbd>) | Delete selected branch |
+| <kbd>r</kbd> / <kbd>s</kbd> / <kbd>f</kbd> | Commits (<kbd>4</kbd>) | Reword / Squash down / Fixup selected commit |
+| <kbd>Ctrl</kbd> + <kbd>j</kbd> / <kbd>k</kbd> | Commits (<kbd>4</kbd>) | Move commit down / up (interactive rebase) |
+| <kbd>t</kbd> / <kbd>g</kbd> | Commits (<kbd>4</kbd>) | Revert commit / Open reset menu (`soft`, `mixed`, `hard`) |
+| <kbd>s</kbd> | Files (<kbd>2</kbd>) | Stash all changes (or <kbd>Shift</kbd> + <kbd>s</kbd> for stash options) |
+| <kbd>Space</kbd> / <kbd>g</kbd> / <kbd>d</kbd> | Stash (<kbd>5</kbd>) | Apply / Pop / Drop selected stash entry |
+
+---
+
+## Ripgrep
+
+`ripgrep` (`rg`) is a fast, `.gitignore`-aware recursive search tool that powers Neovim Telescope live grep (<kbd>Space</kbd> <kbd>s</kbd><kbd>g</kbd>) and **replaces `grep`** across all shell configurations in this repo:
+
+- **Fish** ([config.fish](../config/fish/config.fish)): `alias grep rg` (when `rg` is installed)
+- **Zsh** ([.zshrc](../config/zsh/.zshrc)): `alias grep="rg"` (when `rg` is installed)
+- **PowerShell** ([user_profile.ps1](../config/powershell/user_profile.ps1)): `Set-Alias grep rg` (falls back to `findstr`)
+
+> [!NOTE]
+> Whenever you explicitly need POSIX/GNU `grep` on macOS or Linux (for example, in legacy one-liners requiring GNU-specific flags), bypass the alias with `command grep ...`.
+
+### Common search patterns
+
+| Command | Action |
+| :--- | :--- |
+| `rg "pattern"` *(or `grep "pattern"`)* | Recursively search the current directory, automatically skipping `.gitignore` and hidden files |
+| `rg -i "pattern"` / `rg -S "pattern"` | Case-insensitive search / smart-case search (case-sensitive only if pattern has uppercase) |
+| `rg -F "exact.text"` | Fixed-string (literal) search without escaping regex metacharacters |
+| `rg -t py "pattern"` | Restrict search to a file type (e.g. `py`, `cpp`, `md`, `lua`, `ts`; run `rg --type-list` for all) |
+| `rg -g "*.fish" "pattern"` | Filter files with a glob pattern (prefix with `!` to exclude, e.g. `-g '!*.lock'`) |
+| `rg --hidden "pattern"` / `rg -uu "pattern"` | Include dotfiles (`--hidden`) or also search `.gitignore`d files (`-uu`) |
+| `rg -C 3 "pattern"` | Show 3 lines of context before and after each match (`-A` after, `-B` before) |
+| `rg -l "pattern"` | Print matching file paths only |
+| `rg -v "pattern"` | Invert match (print non-matching lines; works in pipelines just like `grep -v`) |
+| `rg -o '"name":"[^"]*"'` | Print only the matched substring (useful in `curl` / JSON pipelines) |
 
 ---
 

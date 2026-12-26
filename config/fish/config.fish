@@ -25,6 +25,9 @@ alias cmrun build/bin/app
 alias python python3
 alias y yazi
 alias g lazygit
+if type -q rg
+    alias grep rg
+end
 alias c claude
 alias claude-yolo "claude --dangerously-skip-permissions"
 alias drp "sudo docker run --name postgres-1 -v (pwd):/app -w /app -e POSTGRES_PASSWORD=mysecret -d -p 5432:5432 postgres:16-alpine"
