@@ -82,3 +82,6 @@ export NVM_DIR="$HOME/.nvm"
 
 # Load local secrets (outside git)
 [ -f "$HOME/.config/secrets.env" ] && source "$HOME/.config/secrets.env"
+
+# Vite+ bin (https://viteplus.dev)
+. "/home/leatuyrbertyk/.config/vite-plus/env"

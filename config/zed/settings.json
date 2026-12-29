@@ -1,9 +1,17 @@
 {
+  "hover_popover_sticky": false,
+  "proxy": "",
+  "cursor_animation": {
+    "enabled": false
+  },
+  "agent_buffer_font_family": "Go",
   "soft_wrap": "editor_width",
   "collaboration_panel": {
     "dock": "left",
   },
   "git_panel": {
+    "tree_view": false,
+    "file_icons": false,
     "dock": "left",
   },
   "agent_servers": {
@@ -81,13 +89,16 @@
     "experimental.show": true,
   },
   "project_panel": {
+    "git_status_indicator": true,
+    "diagnostic_badges": true,
+    "bold_folder_labels": true,
     "dock": "left",
     "default_width": 250,
     "hide_root": true,
     "auto_fold_dirs": false,
     "starts_open": true,
     "git_status": true,
-    "sticky_scroll": false,
+    "sticky_scroll": true,
     "indent_guides": {
       "show": "never",
     },
@@ -110,8 +121,8 @@
   "indent_guides": {
     "enabled": false,
   },
-  "ui_font_family": "Hack Nerd Font",
-  "ui_font_size": 17,
+  "ui_font_family": "Go",
+  "ui_font_size": 17.0,
   "buffer_font_family": "Hack Nerd Font",
   "buffer_font_size": 14,
   "buffer_line_height": "comfortable",
@@ -120,7 +131,7 @@
   "relative_line_numbers": "enabled",
   "multi_cursor_modifier": "cmd_or_ctrl",
   "cursor_shape": "bar",
-  "cursor_blink": false,
+  "cursor_blink": true,
   "selection_highlight": false,
   "drag_and_drop_selection": {
     "enabled": false,
@@ -134,7 +145,9 @@
     },
   },
   "terminal": {
-    "font_family": "BlexMono Nerd Font",
+    "starts_open": false,
+    "show_count_badge": true,
+    "font_family": "JetBrainsMono Nerd Font",
     "font_size": 16
   },
   "seed_search_query_from_cursor": "never",
@@ -164,6 +177,7 @@
     "restore_unsaved_buffers": false,
   },
   "git": {
+    "date_format": "locale",
     "git_gutter": "hide",
     "inline_blame": {
       "enabled": false,
