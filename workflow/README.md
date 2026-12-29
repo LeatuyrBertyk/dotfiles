@@ -16,6 +16,9 @@ A complete reference for keyboard shortcuts, custom CLI utilities, secrets manag
 - [Zed](#zed)
 - [Lazygit](#lazygit)
 - [Ripgrep](#ripgrep)
+- [Bottom](#bottom)
+- [Procs](#procs)
+- [Navi](#navi)
 - [Custom CLI utilities](#custom-cli-utilities)
 - [Secrets & Environment variables](#secrets--environment-variables)
 - [Service integrations setup](#service-integrations-setup)
@@ -35,6 +38,7 @@ Interactive fuzzy finding is powered by `fzf` (`fzf.fish`), with reverse layout,
 | <kbd>Ctrl</kbd> + <kbd>o</kbd> | Fuzzy-find files in the current directory | Composable mid-command with tools such as `nvim`, `cd`, or `mv` |
 | <kbd>Ctrl</kbd> + <kbd>f</kbd> | Fuzzy-jump to a project or config directory | Searches `~/.config`, `ghq` repositories, local subdirectories, and `~/Developments` |
 | <kbd>Ctrl</kbd> + <kbd>r</kbd> | Fuzzy-search command history | Inserts the selected command into the prompt |
+| <kbd>Ctrl</kbd> + <kbd>g</kbd> | Open `navi` interactive cheatsheet widget | Inserts the selected command (or best match for the current input) into the prompt |
 | <kbd>Ctrl</kbd> + <kbd>d</kbd> / <kbd>Ctrl</kbd> + <kbd>u</kbd> | Page down / up inside `fzf` | Navigates long result lists quickly |
 | <kbd>Alt</kbd> + <kbd>j</kbd> / <kbd>Alt</kbd> + <kbd>k</kbd> | Scroll the `fzf` preview pane down / up | Useful when inspecting files before opening |
 
@@ -214,6 +218,107 @@ Launch `lazygit` from Fish with the `g` alias ([config.fish](../config/fish/conf
 | `rg -l "pattern"` | Print matching file paths only |
 | `rg -v "pattern"` | Invert match (print non-matching lines; works in pipelines just like `grep -v`) |
 | `rg -o '"name":"[^"]*"'` | Print only the matched substring (useful in `curl` / JSON pipelines) |
+
+---
+
+## Bottom
+
+`bottom` (`btm`) is a cross-platform graphical system and process monitor TUI that **replaces `top`** across all shell configurations in this repo:
+
+- **Fish** ([config.fish](../config/fish/config.fish)): `alias top btm` (when `btm` is installed)
+- **Zsh** ([.zshrc](../config/zsh/.zshrc)): `alias top="btm"` (when `btm` is installed)
+- **PowerShell** ([user_profile.ps1](../config/powershell/user_profile.ps1)): `Set-Alias top btm` (when `btm` is installed)
+
+> [!NOTE]
+> Use `command top` on macOS or Linux whenever you need the traditional system `top`.
+
+### Common launch options
+
+| Command | Action |
+| :--- | :--- |
+| `btm` *(or `top`)* | Launch the default multi-widget dashboard (CPU, memory, network, disk, temperatures, processes) |
+| `btm -b` *(or `--basic`)* | Launch in compact, `htop`-style mode without graphs |
+| `btm -g` *(or `--group_processes`)* | Group processes with the same name by default |
+| `btm -T` *(or `--tree`)* | Display processes in tree mode by default |
+| `btm --battery` | Include the battery widget on laptops |
+| `btm --process_memory_as_value` | Show process memory usage in bytes (MB/GB) instead of percentages |
+
+### Keybindings inside `btm`
+
+| Shortcut | Action |
+| :--- | :--- |
+| <kbd>?</kbd> | Open the built-in help menu |
+| <kbd>q</kbd> / <kbd>Ctrl</kbd> + <kbd>c</kbd> | Quit `bottom` |
+| <kbd>Shift</kbd> + <kbd>h</kbd> / <kbd>j</kbd> / <kbd>k</kbd> / <kbd>l</kbd> *(or arrows)* | Move focus between widgets |
+| <kbd>e</kbd> | Toggle expand / fullscreen on the focused widget |
+| <kbd>/</kbd> | Filter processes (supports regex and case-sensitivity toggles) |
+| <kbd>c</kbd> / <kbd>m</kbd> / <kbd>p</kbd> | Sort processes by CPU / Memory / PID |
+| <kbd>t</kbd> / <kbd>Tab</kbd> | Toggle process tree view / process grouping |
+| <kbd>d</kbd><kbd>d</kbd> | Kill the selected process (opens signal menu on Unix) |
+| <kbd>f</kbd> | Freeze / unfreeze live updates |
+| <kbd>+</kbd> / <kbd>-</kbd> / <kbd>=</kbd> | Zoom graph time range in / out / reset |
+
+---
+
+## Procs
+
+`procs` is a modern, colored process viewer written in Rust that **replaces `ps`** across all shell configurations in this repo:
+
+- **Fish** ([config.fish](../config/fish/config.fish)): `alias ps procs` (when `procs` is installed)
+- **Zsh** ([.zshrc](../config/zsh/.zshrc)): `alias ps="procs"` (when `procs` is installed)
+- **PowerShell** ([user_profile.ps1](../config/powershell/user_profile.ps1)): `Set-Alias -Name ps -Value procs -Option AllScope -Force` (when `procs` is installed)
+
+> [!NOTE]
+> Use `command ps ...` on macOS/Linux (or `Get-Process` in PowerShell) whenever you need the native `ps` command.
+
+### Common usage patterns
+
+| Command | Action |
+| :--- | :--- |
+| `procs` *(or `ps`)* | List all running processes with colorized columns and auto-paging |
+| `procs <keyword>` | Filter processes by name, command line, user, or PID |
+| `procs -t` *(or `--tree`)* | Display processes in a parent-child tree hierarchy |
+| `procs -w` *(or `--watch`)* | Continuously refresh the process table (every 1s; use `-W <sec>` for custom interval) |
+| `procs --sortd cpu` / `procs --sortd mem` | Sort processes descending by CPU or memory usage (`--sorta` for ascending) |
+| `procs --and <k1> <k2>` / `procs --or <k1> <k2>` | Combine multiple search keywords with logical AND / OR |
+| `procs --thread` | Show threads in addition to processes |
+| `procs --list` | List all available column kinds for `--sorta`, `--sortd`, `--insert`, and `--only` |
+
+---
+
+## Navi
+
+`navi` is an interactive command-line cheatsheet tool powered by `fzf` that lets you browse, fill in parameterized commands, and insert them straight into your prompt.
+
+### Shell widget & Cheatsheet setup
+
+- **Fish** ([config.fish](../config/fish/config.fish)): loads `navi widget fish | source` in interactive sessions, binding <kbd>Ctrl</kbd> + <kbd>g</kbd> to `_navi_smart_replace`.
+- **Zsh** ([.zshrc](../config/zsh/.zshrc)): loads `eval "$(navi widget zsh)"`, binding <kbd>Ctrl</kbd> + <kbd>g</kbd> to `_navi_widget`.
+- **Default cheatsheet repository:** [`denisidoro/cheats`](https://github.com/denisidoro/cheats), installed into `~/.local/share/navi/cheats/denisidoro__cheats`:
+
+```bash
+# Import the denisidoro/cheats repository
+navi repo add denisidoro/cheats
+
+# Update imported cheatsheets later
+git -C "$(navi info cheats-path)/denisidoro__cheats" pull
+```
+
+> [!TIP]
+> Type a partial command or topic in Fish/Zsh (for example, `docker` or `git rebase`) and press <kbd>Ctrl</kbd> + <kbd>g</kbd> — `navi` pre-filters matching snippets and inserts the completed command directly onto your command line without executing it prematurely.
+
+### Common commands
+
+| Command | Action |
+| :--- | :--- |
+| <kbd>Ctrl</kbd> + <kbd>g</kbd> *(Fish & Zsh)* | Open the `navi` shell widget and insert the chosen command into the current prompt |
+| `navi` | Launch interactive cheatsheet browser and execute the selected command |
+| `navi --print` | Print the chosen command to stdout instead of executing it |
+| `navi --query "<term>"` | Open `navi` pre-filtered by `<term>` (add `--best-match` to auto-select the top hit) |
+| `navi --cheatsh <cmd>` | Search remote cheatsheets for `<cmd>` from `cheat.sh` |
+| `navi --tldr <cmd>` | Search remote cheatsheets for `<cmd>` from `tldr-pages` |
+| `navi repo browse` | Browse and import additional featured cheatsheet repositories |
+| `navi info cheats-path` | Print the local directory where `.cheat` repositories are stored |
 
 ---
 

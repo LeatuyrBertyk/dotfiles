@@ -51,6 +51,17 @@ set -gx PATH node_modules/.bin $PATH
 set -g GOPATH $HOME/go
 set -gx PATH $GOPATH/bin $PATH
 
+# Modern CLI tools (bottom, procs, navi)
+if type -q btm
+    alias top btm
+end
+if type -q procs
+    alias ps procs
+end
+if status is-interactive; and type -q navi
+    navi widget fish | source
+end
+
 switch (uname)
     case Darwin
         source (dirname (status --current-filename))/config-osx.fish

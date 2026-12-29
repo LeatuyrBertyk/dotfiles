@@ -26,6 +26,12 @@ if (Get-Command rg -ErrorAction SilentlyContinue) {
 } else {
   Set-Alias grep findstr
 }
+if (Get-Command btm -ErrorAction SilentlyContinue) {
+  Set-Alias top btm
+}
+if (Get-Command procs -ErrorAction SilentlyContinue) {
+  Set-Alias -Name ps -Value procs -Option AllScope -Force
+}
 Set-Alias tig 'C:\Program Files\Git\usr\bin\tig.exe'
 Set-Alias less 'C:\Program Files\Git\usr\bin\less.exe'
 

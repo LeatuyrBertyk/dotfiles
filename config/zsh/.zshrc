@@ -42,9 +42,27 @@ alias ls="eza --icons=always"
 alias tree="eza --tree --icons"
 alias treefull="eza --tree --icons --long"
 
+# Cargo binaries (bottom, procs, navi, ...)
+export PATH="$HOME/.cargo/bin:$PATH"
+
 # Ripgrep (Better grep)
 if command -v rg >/dev/null 2>&1; then
   alias grep="rg"
+fi
+
+# Bottom (Better top)
+if command -v btm >/dev/null 2>&1; then
+  alias top="btm"
+fi
+
+# Procs (Better ps)
+if command -v procs >/dev/null 2>&1; then
+  alias ps="procs"
+fi
+
+# Navi (Interactive cheatsheet, Ctrl+G)
+if command -v navi >/dev/null 2>&1; then
+  eval "$(navi widget zsh)"
 fi
 
 # Zoxide (Better cd)

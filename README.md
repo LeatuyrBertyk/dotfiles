@@ -20,6 +20,9 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 - **Git** & **GitHub CLI (`gh`)** - Version control and repository workflow.
 - **lazygit** - Terminal UI Git manager.
 - **ripgrep (`rg`)** - Fast recursive text search tool (replaces `grep` in Fish, Zsh, and PowerShell, and powers Neovim Telescope live grep).
+- **bottom (`btm`)** - Cross-platform graphical process and system monitor TUI (replaces `top` in Fish, Zsh, and PowerShell).
+- **procs** - Modern, colored `ps` replacement with keyword search, tree, and watch modes (replaces `ps` in Fish, Zsh, and PowerShell).
+- **navi** - Interactive terminal cheatsheet tool powered by `fzf` and [denisidoro/cheats](https://github.com/denisidoro/cheats) (shell widget bound to `Ctrl+g` in Fish and Zsh).
 - **rclone**, **Pandoc**, **XeLaTeX** & **Typst** - Cloud sync (**Google Drive**) and academic Markdown/LaTeX/Typst publishing.
 - **Global AI Agent Skills** (`config/agents-skills/`) - Reusable workflow skills synced to `~/.agents/skills` and `~/.gemini/config/skills`.
 
@@ -71,6 +74,9 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 - [mise](https://mise.jdx.dev/) - Polyglot runtime version manager (`node`, `python`, `rust`, `ruby`, `bun`, `ghq`)
 - [fzf](https://github.com/PatrickF1/fzf.fish) - Interactive filtering
 - [ripgrep](https://github.com/BurntSushi/ripgrep) - Fast `grep` replacement (aliased to `grep` in shell configs)
+- [bottom](https://github.com/ClementTsang/bottom) - Graphical process/system monitor (`btm`, aliased to `top` in shell configs)
+- [procs](https://github.com/dalance/procs) - Modern `ps` replacement (aliased to `ps` in shell configs)
+- [navi](https://github.com/denisidoro/navi) - Interactive terminal cheatsheet tool (with [denisidoro/cheats](https://github.com/denisidoro/cheats), widget bound to `Ctrl+g`)
 - [bat](https://github.com/sharkdp/bat) - Better `cat`
 - [curl](https://curl.se/) - Command-line tool for transferring data with URLs
 
@@ -96,6 +102,9 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 - [z](https://www.powershellgallery.com/packages/z) - Directory jumper
 - [PSFzf](https://github.com/kelleyma49/PSFzf) - Fuzzy finder
 - [ripgrep](https://github.com/BurntSushi/ripgrep) - Fast `grep` replacement (aliased to `grep` in PowerShell)
+- [bottom](https://github.com/ClementTsang/bottom) - Graphical process/system monitor (`btm`, aliased to `top` in PowerShell)
+- [procs](https://github.com/dalance/procs) - Modern `ps` replacement (aliased to `ps` in PowerShell)
+- [navi](https://github.com/denisidoro/navi) - Interactive terminal cheatsheet tool (with [denisidoro/cheats](https://github.com/denisidoro/cheats))
 - [curl](https://curl.se/) - Command-line tool for transferring data with URLs
 
 ## macOS & Linux setup
@@ -339,7 +348,7 @@ These configurations are optional.
 After completing the setup, refer to the [workflow](./workflow/) guides:
 
 - [workflow/download.md](./workflow/download.md) - Step-by-step guide to install all required tools, cloud/publishing utilities (`rclone`, `gh`, `pandoc`, `xelatex`, `typst`, `poppler-utils`), fonts, and plugin managers.
-- [workflow/README.md](./workflow/README.md) - Keybindings & quick-use reference (**Fish**, **Tmux**, **Neovim**, **Zed**, **Lazygit**, **Ripgrep**), custom CLI utilities (`cap`, `md`, `ipmac`), secrets management, complete setup guides for **GitHub**, **Notion**, and **Google Drive**, and the **AI Agent Skills** 3-way sync workflow.
+- [workflow/README.md](./workflow/README.md) - Keybindings & quick-use reference (**Fish**, **Tmux**, **Neovim**, **Zed**, **Lazygit**, **Ripgrep**, **Bottom**, **Procs**, **Navi**), custom CLI utilities (`cap`, `md`, `ipmac`), secrets management, complete setup guides for **GitHub**, **Notion**, and **Google Drive**, and the **AI Agent Skills** 3-way sync workflow.
 
 ## License
 

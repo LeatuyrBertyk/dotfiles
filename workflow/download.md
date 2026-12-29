@@ -22,8 +22,8 @@ Every tool below is referenced directly by one or more configuration files in th
 | **Dotfiles & Build** | `git`, `curl`, `stow`, `gcc`/`g++`, `cmake`, `mise` | `scripts/install-macos-linux.sh`, `config/mise/config.toml`, `config/nvim/`, `config/git/` |
 | **Terminals** | `kitty`, `ghostty` *(choose at least one)*; optional: `alacritty`, `wezterm`, `iTerm2`, Windows Terminal | `config/kitty/`, `config/ghostty/`, `config/alacritty/`, `config/wezterm/` |
 | **Shells** | `fish` *(default Linux/macOS)*, `zsh` *(optional)*, PowerShell 7 *(Windows)* | `config/fish/`, `config/zsh/`, `config/powershell/` |
-| **Multiplexer & TUI** | `tmux`, `tpm`, `lazygit`, `yazi` | `config/tmux/`, `config/lazygit/`, `config/fish/config.fish` |
-| **CLI Search & Utils** | `fzf`, `ripgrep`, `fd`, `eza`, `bat`, `ghq`, `zoxide` *(Zsh)* | `config/fish/`, `config/zsh/`, `config/powershell/`, `config/nvim/` |
+| **Multiplexer & TUI** | `tmux`, `tpm`, `lazygit`, `yazi`, `bottom` (`btm`) | `config/tmux/`, `config/lazygit/`, `config/fish/config.fish`, `config/zsh/.zshrc`, `config/powershell/` |
+| **CLI Search & Utils** | `fzf`, `ripgrep`, `fd`, `eza`, `bat`, `procs`, `navi`, `ghq`, `zoxide` *(Zsh)* | `config/fish/`, `config/zsh/`, `config/powershell/`, `config/nvim/` |
 | **Editors** | `neovim` (>= 0.9.0, LuaJIT); optional: `vim`, VSCode, Zed, RSCode | `config/nvim/`, `config/vim/`, `config/vscode/`, `config/zed/`, `config/rscode/` |
 | **Workflow & Publishing** | `silicon` (`cap`), `pandoc`, `xelatex`, `latexmk`, `typst`, `poppler-utils` (`pdftotext`, `pdfinfo`), `evince`, `watchexec` (`md`) | `config/fish/functions/`, `config/agents-skills/hcmus-report-workflow/` |
 | **Cloud & Integrations** | `rclone` (Google Drive), `gh` (GitHub CLI), `npx` / Node.js (Zed MCP servers: GitHub & Notion) | `config/zed/settings.json`, `config/agents-skills/hcmus-report-workflow/` |
@@ -80,7 +80,7 @@ After stowing `config/mise`, install all configured runtimes in one command:
   ```
   For WezTerm, follow the APT repository setup at [wezterm.org/install/linux](https://wezterm.org/install/linux.html).
 
-### 4. TUI tools (`lazygit` & `yazi`)
+### 4. TUI & Rust CLI tools (`lazygit`, `yazi`, `bottom`, `procs`, `navi`)
 
 - **lazygit:**
   ```bash
@@ -93,6 +93,14 @@ After stowing `config/mise`, install all configured runtimes in one command:
 - **yazi** (requires Rust/Cargo via `mise` or prebuilt binary from [yazi releases](https://github.com/sxyazi/yazi/releases)):
   ```bash
   cargo install --locked yazi-fm yazi-cli
+  ```
+- **bottom (`btm`), procs & navi** (installed via Cargo into `~/.cargo/bin`):
+  ```bash
+  cargo install --locked bottom procs navi
+  ```
+- **navi cheatsheet repository** (`denisidoro/cheats`):
+  ```bash
+  navi repo add denisidoro/cheats
   ```
 
 ### 5. Workflow, publishing & cloud sync dependencies (`cap`, `md`, `hcmus-report-workflow`)
@@ -136,9 +144,15 @@ Ensure [Homebrew](https://brew.sh/) and Xcode Command Line Tools (`xcode-select 
 brew install \
   git curl stow cmake mise \
   fish tmux neovim \
-  fzf ripgrep fd eza bat ghq gh \
+  fzf ripgrep fd eza bat bottom procs navi ghq gh \
   lazygit yazi rclone \
   silicon pandoc poppler typst watchexec
+```
+
+Import the default `navi` cheatsheet repository:
+
+```bash
+navi repo add denisidoro/cheats
 ```
 
 After stowing `config/mise`, install all runtimes (`node`, `python`, `rust`, `ruby`, `bun`, `ghq`):
@@ -180,7 +194,8 @@ brew install --cask basictex
 
 ```powershell
 scoop bucket add extras
-scoop install git curl neovim lazygit nodejs fzf ripgrep fd oh-my-posh
+scoop install git curl neovim lazygit nodejs fzf ripgrep fd bottom procs navi oh-my-posh
+navi repo add denisidoro/cheats
 ```
 
 Optional tools:
@@ -302,7 +317,7 @@ Referenced in shell aliases or custom keybindings, install only if you use them:
 Run a quick check on macOS / Linux before executing `scripts/install-macos-linux.sh`:
 
 ```bash
-for cmd in git gh stow fish tmux nvim fzf rg eza bat lazygit yazi mise rclone pandoc xelatex pdftotext typst; do
+for cmd in git gh stow fish tmux nvim fzf rg eza bat btm procs navi lazygit yazi mise rclone pandoc xelatex pdftotext typst; do
   printf "%-10s : %s\n" "$cmd" "$(command -v "$cmd" || echo 'MISSING')"
 done
 ```
