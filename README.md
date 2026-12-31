@@ -23,7 +23,7 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 - **bottom (`btm`)** - Cross-platform graphical process and system monitor TUI (replaces `top` in Fish, Zsh, and PowerShell).
 - **procs** - Modern, colored `ps` replacement with keyword search, tree, and watch modes (replaces `ps` in Fish, Zsh, and PowerShell).
 - **navi** - Interactive terminal cheatsheet tool powered by `fzf` and [denisidoro/cheats](https://github.com/denisidoro/cheats) (shell widget bound to `Ctrl+g` in Fish and Zsh).
-- **rclone**, **Pandoc**, **XeLaTeX** & **Typst** - Cloud sync (**Google Drive**) and academic Markdown/LaTeX/Typst publishing.
+- **rclone**, **Quarto**, **Pandoc**, **XeLaTeX** & **Typst** - Cloud sync (**Google Drive**) and fast academic Markdown/Quarto/LaTeX/Typst publishing.
 - **Global AI Agent Skills** (`config/agents-skills/`) - Reusable workflow skills synced to `~/.agents/skills` and `~/.gemini/config/skills`.
 
 **_Optional:_**
@@ -70,7 +70,7 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 - [ghq](https://github.com/x-motemen/ghq) - Local Git repository organizer
 - [gh](https://cli.github.com/) - GitHub CLI **_(optional)_**
 - [rclone](https://rclone.org/) - Cloud storage sync for Google Drive **_(optional)_**
-- [Pandoc](https://pandoc.org/), **XeLaTeX**, [Typst](https://typst.app/) & `poppler-utils` - Academic document publishing **_(optional)_**
+- [Quarto](https://quarto.org/), [Pandoc](https://pandoc.org/), **XeLaTeX**, [Typst](https://typst.app/) & `poppler-utils` - Academic document publishing **_(optional)_**
 - [mise](https://mise.jdx.dev/) - Polyglot runtime version manager (`node`, `python`, `rust`, `ruby`, `bun`, `ghq`)
 - [fzf](https://github.com/PatrickF1/fzf.fish) - Interactive filtering
 - [ripgrep](https://github.com/BurntSushi/ripgrep) - Fast `grep` replacement (aliased to `grep` in shell configs)
@@ -343,12 +343,12 @@ These configurations are optional.
 
    You can swap the names of the two files in `config/zed/` so that the official configuration is in `settings.json`; do this before performing the above step.
 
-## Workflow, Keybindings & Integrations
+## Workflow, keybindings & integrations
 
 After completing the setup, refer to the [workflow](./workflow/) guides:
 
-- [workflow/download.md](./workflow/download.md) - Step-by-step guide to install all required tools, cloud/publishing utilities (`rclone`, `gh`, `pandoc`, `xelatex`, `typst`, `poppler-utils`), fonts, and plugin managers.
-- [workflow/README.md](./workflow/README.md) - Keybindings & quick-use reference (**Fish**, **Tmux**, **Neovim**, **Zed**, **Lazygit**, **Ripgrep**, **Bottom**, **Procs**, **Navi**), custom CLI utilities (`cap`, `md`, `ipmac`), secrets management, complete setup guides for **GitHub**, **Notion**, and **Google Drive**, and the **AI Agent Skills** 3-way sync workflow.
+- [workflow/download.md](./workflow/download.md) - Step-by-step guide to install all required tools, cloud/publishing utilities (`rclone`, `gh`, `quarto`, `pandoc`, `xelatex`, `typst`, `poppler-utils`, `evince`), fonts, and plugin managers.
+- [workflow/README.md](./workflow/README.md) - Keybindings & quick-use reference (**Fish**, **Tmux**, **Neovim**, **Zed**, **Lazygit**, **Ripgrep**, **Bottom**, **Procs**, **Navi**), custom CLI utilities (`cap`, `md`, `ipmac`, `conda`, `hermes`, `rscode`), secrets management, complete setup guides for **GitHub**, **Notion**, and **Google Drive**, and the **AI agent skills** 3-way sync workflow.
 
 ## License
 

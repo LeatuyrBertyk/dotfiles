@@ -1,4 +1,4 @@
-# Workflow, Keybindings & Integrations Reference
+# Workflow, keybindings & integrations reference
 
 A complete reference for keyboard shortcuts, custom CLI utilities, secrets management, third-party service integrations (**GitHub**, **Notion**, **Google Drive**), and AI agent skills configured in this dotfiles repository for macOS and Linux.
 
@@ -20,12 +20,12 @@ A complete reference for keyboard shortcuts, custom CLI utilities, secrets manag
 - [Procs](#procs)
 - [Navi](#navi)
 - [Custom CLI utilities](#custom-cli-utilities)
-- [Secrets & Environment variables](#secrets--environment-variables)
+- [Secrets & environment variables](#secrets--environment-variables)
 - [Service integrations setup](#service-integrations-setup)
   - [GitHub configuration](#github-configuration)
   - [Notion configuration](#notion-configuration)
   - [Google Drive configuration](#google-drive-configuration)
-- [AI agent skills & Academic sync workflow](#ai-agent-skills--academic-sync-workflow)
+- [AI agent skills & academic sync workflow](#ai-agent-skills--academic-sync-workflow)
 
 ---
 
@@ -41,6 +41,8 @@ Interactive fuzzy finding is powered by `fzf` (`fzf.fish`), with reverse layout,
 | <kbd>Ctrl</kbd> + <kbd>g</kbd> | Open `navi` interactive cheatsheet widget | Inserts the selected command (or best match for the current input) into the prompt |
 | <kbd>Ctrl</kbd> + <kbd>d</kbd> / <kbd>Ctrl</kbd> + <kbd>u</kbd> | Page down / up inside `fzf` | Navigates long result lists quickly |
 | <kbd>Alt</kbd> + <kbd>j</kbd> / <kbd>Alt</kbd> + <kbd>k</kbd> | Scroll the `fzf` preview pane down / up | Useful when inspecting files before opening |
+| <kbd>Ctrl</kbd> + <kbd>l</kbd> | Move cursor forward one character (`forward-char`) | Vim-like prompt navigation |
+| <kbd>Ctrl</kbd> + <kbd>d</kbd> | Delete character under cursor (`delete-char`) | Prevents accidentally closing the terminal on EOF |
 
 ---
 
@@ -55,7 +57,7 @@ All bindings below use `<Prefix>` = <kbd>Ctrl</kbd> + <kbd>t</kbd> (configured i
 | `<Prefix>` <kbd>c</kbd> | Create a new window |
 | `<Prefix>` <kbd>p</kbd> | Switch to the previous window |
 | `<Prefix>` <kbd>n</kbd> | Switch to the next window |
-| `<Prefix>` <kbd>0</kbd>–<kbd>9</kbd> | Jump directly to a window by its index |
+| `<Prefix>` <kbd>0</kbd>-<kbd>9</kbd> | Jump directly to a window by its index |
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>←</kbd> / <kbd>→</kbd> | Reorder the current window left or right |
 
 ### Pane management & popups
@@ -76,7 +78,7 @@ All bindings below use `<Prefix>` = <kbd>Ctrl</kbd> + <kbd>t</kbd> (configured i
 
 Keybindings below are configured for **Normal** mode unless otherwise noted (see [keymaps.lua](../config/nvim/lua/config/keymaps.lua) and [options.lua](../config/nvim/lua/config/options.lua)).
 
-### Windows & Tabs
+### Windows & tabs
 
 | Shortcut | Action |
 | :--- | :--- |
@@ -89,7 +91,7 @@ Keybindings below are configured for **Normal** mode unless otherwise noted (see
 > [!TIP]
 > After creating a split (`ss` or `sv`) or a new tab (`te`), press <kbd>Space</kbd> <kbd>f</kbd><kbd>f</kbd> to immediately locate and open a file in that viewport.
 
-### File & Content search
+### File & content search
 
 | Shortcut | Action |
 | :--- | :--- |
@@ -104,7 +106,7 @@ Keybindings below are configured for **Normal** mode unless otherwise noted (see
 | `:Sterm` | Open a terminal in a bottom horizontal split (`botright split`) |
 | `:Vterm` | Open a terminal in a right vertical split (`rightbelow vnew`) |
 
-### Completion & Line navigation
+### Completion & line navigation
 
 | Shortcut | Mode | Action |
 | :--- | :--- | :--- |
@@ -147,11 +149,11 @@ Launch `lazygit` from Fish with the `g` alias ([config.fish](../config/fish/conf
 > 3. Press <kbd>c</kbd> to write a commit message (or <kbd>Shift</kbd> + <kbd>c</kbd> for Commitizen `git cz`).
 > 4. Press <kbd>Shift</kbd> + <kbd>p</kbd> (`P`) to push, or <kbd>p</kbd> to pull.
 
-### Navigation & Global
+### Navigation & global
 
 | Shortcut | Action |
 | :--- | :--- |
-| <kbd>1</kbd>–<kbd>5</kbd> | Jump directly to panel: **1** Status, **2** Files, **3** Branches, **4** Commits, **5** Stash |
+| <kbd>1</kbd>-<kbd>5</kbd> | Jump directly to panel: **1** Status, **2** Files, **3** Branches, **4** Commits, **5** Stash |
 | <kbd>h</kbd> / <kbd>l</kbd> | Switch to the previous / next panel |
 | <kbd>[</kbd> / <kbd>]</kbd> | Switch sub-tabs inside the active panel (e.g. Local Branches / Remotes / Tags) |
 | <kbd>j</kbd> / <kbd>k</kbd> | Move selection down / up |
@@ -161,7 +163,7 @@ Launch `lazygit` from Fish with the `g` alias ([config.fish](../config/fish/conf
 | <kbd>z</kbd> / <kbd>Ctrl</kbd> + <kbd>z</kbd> | Undo / redo the last Git action (uses reflog) |
 | <kbd>q</kbd> | Quit Lazygit |
 
-### Files, Staging & Sync
+### Files, staging & sync
 
 | Shortcut | Context | Action |
 | :--- | :--- | :--- |
@@ -176,7 +178,7 @@ Launch `lazygit` from Fish with the `g` alias ([config.fish](../config/fish/conf
 | <kbd>p</kbd> / <kbd>Shift</kbd> + <kbd>p</kbd> (`P`) | Global | Pull from / Push to remote |
 | <kbd>f</kbd> | Global | Fetch from remote |
 
-### Branches, Commits & Stash
+### Branches, commits & stash
 
 | Shortcut | Panel | Action |
 | :--- | :--- | :--- |
@@ -290,7 +292,7 @@ Launch `lazygit` from Fish with the `g` alias ([config.fish](../config/fish/conf
 
 `navi` is an interactive command-line cheatsheet tool powered by `fzf` that lets you browse, fill in parameterized commands, and insert them straight into your prompt.
 
-### Shell widget & Cheatsheet setup
+### Shell widget & cheatsheet setup
 
 - **Fish** ([config.fish](../config/fish/config.fish)): loads `navi widget fish | source` in interactive sessions, binding <kbd>Ctrl</kbd> + <kbd>g</kbd> to `_navi_smart_replace`.
 - **Zsh** ([.zshrc](../config/zsh/.zshrc)): loads `eval "$(navi widget zsh)"`, binding <kbd>Ctrl</kbd> + <kbd>g</kbd> to `_navi_widget`.
@@ -305,7 +307,7 @@ git -C "$(navi info cheats-path)/denisidoro__cheats" pull
 ```
 
 > [!TIP]
-> Type a partial command or topic in Fish/Zsh (for example, `docker` or `git rebase`) and press <kbd>Ctrl</kbd> + <kbd>g</kbd> — `navi` pre-filters matching snippets and inserts the completed command directly onto your command line without executing it prematurely.
+> Type a partial command or topic in Fish/Zsh (for example, `docker` or `git rebase`) and press <kbd>Ctrl</kbd> + <kbd>g</kbd> - `navi` pre-filters matching snippets and inserts the completed command directly onto your command line without executing it prematurely.
 
 ### Common commands
 
@@ -344,28 +346,57 @@ cap main.cpp
 cap main.cpp --theme Nord --highlight-lines "10-15"
 ```
 
-### Live Markdown-to-PDF preview (`md`)
+### Markdown / Quarto workflow (`md` & `quarto`)
 
-Compiles a Markdown document to PDF via `pandoc` + `xelatex` (3 cm margins, **DejaVu Serif / DejaVu Sans / DejaVu Sans Mono** fonts for full Vietnamese Unicode support), opens the generated PDF in `evince`, and watches the file with `watchexec` to recompile automatically on every save.
+`md` ([md.fish](../config/fish/functions/md.fish), with completions in [completions/md.fish](../config/fish/completions/md.fish)) scaffolds a new `.md` (or `.qmd`) file with a Quarto PDF (`xelatex`) YAML frontmatter and launches an instant (`< 1s`) **Typst + Evince** live PDF preview (no browser required; replaces the legacy `pandoc` + `watchexec` pipeline). Final XeLaTeX PDF builds run directly with `quarto render`.
 
-```fish
-md <file.md> [extra_pandoc_flags]
+| Command | Action |
+| :--- | :--- |
+| `md <file.md>` | Create `<file.md>` with Quarto PDF YAML frontmatter without opening an editor (add `-f` / `--force` to overwrite) |
+| `md preview <file.md>` *(alias: `md p`)* | Instant (`< 1s`) live PDF preview via Quarto **Typst** (`--to typst --no-browser`) opened in `evince`; automatically closes `evince` on `Ctrl+C` |
+| `md preview <file.md> --html` | Fallback HTML + KaTeX live preview in browser (auto-cleans temp `.html` / `*_files/` on `Ctrl+C`; add `--keep` to retain them) |
+| `quarto render <file.md>` | Compile final publication-ready PDF using the file's YAML frontmatter (`xelatex`) |
+| `quarto render <file.md> --to html --embed-resources` | Build a standalone, self-contained HTML file |
+
+**Default YAML frontmatter generated by `md <file.md>`:**
+
+```yaml
+---
+title: ""
+author: ""
+date: "2026-12-31"
+format:
+  pdf:
+    pdf-engine: xelatex
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    geometry:
+      - margin=1in
+    colorlinks: true
+    fontsize: 10.5pt
+execute:
+  warning: false
+  message: false
+---
 ```
 
-**Example:**
+**Examples:**
 
 ```fish
-# Build report.pdf and keep it synced on save
-md report.md
+# 1. Create main.md with YAML frontmatter (without opening an editor)
+md main.md
 
-# Include a table of contents and colored links
-md report.md --toc -V colorlinks=true
+# 2. Instant (<1s) Typst PDF live preview in Evince (LaTeX math is auto-translated by Pandoc)
+md preview main.md
+
+# 3. Compile final XeLaTeX PDF directly with Quarto
+quarto render main.md
 ```
-
-Press <kbd>Ctrl</kbd> + <kbd>c</kbd> in the terminal to stop watching and automatically close the preview window.
 
 > [!NOTE]
-> The default DejaVu font stack (`DejaVu Serif`, `DejaVu Sans`, `DejaVu Sans Mono`) matches [hcmus-report-workflow](../config/agents-skills/hcmus-report-workflow/SKILL.md). Ensure `fonts-dejavu` is installed on Linux (see [download.md](./download.md#fonts)).
+> - You can keep writing standard LaTeX math (`$...$` and `$$...$$`); Quarto/Pandoc automatically translates it to Typst during `md preview`. For documents relying on custom LaTeX macros/packages, pass `--html` for KaTeX preview or run `quarto render <file.md>` directly.
+> - Ensure `quarto`, `evince` (Linux), and a TeX engine (`texlive-xetex` on Linux or `basictex` on macOS) are installed (see [download.md](./download.md#ubuntu--debian-linux)).
 
 ### Network & VPN diagnostics (`ipmac`)
 
@@ -375,9 +406,17 @@ Displays your Wi-Fi interface's permanent and virtual MAC addresses, LAN IP, rea
 ipmac
 ```
 
+### Other shell helpers (`conda`, `hermes`, `rscode`)
+
+| Command | Source | Action |
+| :--- | :--- | :--- |
+| `conda` | [conda.fish](../config/fish/functions/conda.fish) | Lazy-loads Miniconda (`$CONDA_ROOT` or `~/miniconda3`) on first invocation to keep Fish startup fast |
+| `hermes` | [hermes.fish](../config/fish/functions/hermes.fish) | Starts `npx 9router` on `localhost:20128` if not running, executes `hermes`, and shuts down `9router` on exit |
+| `rscode` | [rscode.fish](../config/fish/functions/rscode.fish) | Launches `~/.local/bin/rscode.AppImage` detached in the background |
+
 ---
 
-## Secrets & Environment variables
+## Secrets & environment variables
 
 API keys and tokens are kept **outside** the Git repository in `~/.config/secrets.env` (using the tracked [secrets.env.example](../secrets.env.example) template) so dotfiles can be pushed safely to public repositories.
 
@@ -476,7 +515,7 @@ This setup configures Git authentication for pushing code, global Git ignore rul
    git config --global user.email "you@example.com"
    git config --global init.defaultBranch main
    ```
-2. Authenticate using **GitHub CLI** (recommended — handles SSH or HTTPS automatically):
+2. Authenticate using **GitHub CLI** (recommended - handles SSH or HTTPS automatically):
    ```bash
    gh auth login
    ```
@@ -568,7 +607,7 @@ This setup creates an Internal Integration for local MCP access (Zed and CLI age
 - **Zed** ([config/zed/settings.json](../config/zed/settings.json)): Preconfigured to run `@notionhq/notion-mcp-server@2.6.2` (version-pinned for stability) using `NOTION_TOKEN` directly from `~/.config/secrets.env`. Restart Zed or reconnect the `notion` MCP server in the Agent Panel.
 - **Antigravity / Hosted Notion MCP:** If using the built-in Notion plugin (`notion_notion`), complete the browser OAuth authorization when prompted and select the pages/databases you want accessible.
 
-#### Step 5: Optional - Academic database schema (for `hcmus-report-workflow`)
+#### Step 5: Optional - academic database schema (for `hcmus-report-workflow`)
 
 If you adopt the 3-way academic workflow ([hcmus-report-workflow](../config/agents-skills/hcmus-report-workflow/SKILL.md)), create a hub page containing three linked databases:
 
@@ -601,7 +640,7 @@ This repository uses **`rclone`** as the primary Google Drive engine for downloa
 
 > [!TIP]
 > **Why `rclone` over shared-OAuth Drive CLIs?**
-> `rclone` supports concurrent multi-file transfers (`--transfers`), delta copies, and your own Google Cloud OAuth credentials—avoiding the `403 rateLimitExceeded` errors frequently triggered by shared OAuth quotas during batch slide downloads.
+> `rclone` supports concurrent multi-file transfers (`--transfers`), delta copies, and your own Google Cloud OAuth credentials - avoiding the `403 rateLimitExceeded` errors frequently triggered by shared OAuth quotas during batch slide downloads.
 
 #### Step 1: Configure the `gdrive:` remote with `rclone`
 
@@ -633,7 +672,7 @@ Restrict permissions on the generated `rclone.conf` (it stores OAuth refresh tok
 chmod 600 ~/.config/rclone/rclone.conf
 ```
 
-#### Step 2: Optional - Create a custom Google Cloud OAuth Client ID (recommended for heavy transfers)
+#### Step 2: Optional - create a custom Google Cloud OAuth Client ID (recommended for heavy transfers)
 
 Using your own Google Cloud OAuth client eliminates shared-app throttling and dramatically improves reliability:
 
@@ -690,7 +729,7 @@ rclone lsd gdrive:
 
 ---
 
-## AI Agent skills & Academic sync workflow
+## AI agent skills & academic sync workflow
 
 Reusable AI agent skills live in [config/agents-skills/](../config/agents-skills/) and are synchronized automatically by [scripts/install-macos-linux.sh](../scripts/install-macos-linux.sh).
 
