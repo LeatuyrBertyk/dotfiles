@@ -45,3 +45,15 @@ function which ($command) {
     Select-Object -ExpandProperty Path -ErrorAction SilentlyContinue
 }
 
+function nvim-craftzdog {
+  $prev = $env:NVIM_APPNAME
+  $env:NVIM_APPNAME = "nvim-craftzdog"
+  try { nvim @args } finally { $env:NVIM_APPNAME = $prev }
+}
+
+function nvim-josean {
+  $prev = $env:NVIM_APPNAME
+  $env:NVIM_APPNAME = "nvim-josean"
+  try { nvim @args } finally { $env:NVIM_APPNAME = $prev }
+}
+

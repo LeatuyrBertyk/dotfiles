@@ -19,6 +19,8 @@ plugins=(
 source $ZSH/oh-my-zsh.sh
 
 export EDITOR="nvim"
+alias nvim-craftzdog="NVIM_APPNAME=nvim-craftzdog nvim"
+alias nvim-josean="NVIM_APPNAME=nvim-josean nvim"
 alias build="time g++ main.cpp -g -o run.exe"
 alias buildlray="gcc main.c -o app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11"
 alias app="./app"

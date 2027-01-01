@@ -1,35 +1,46 @@
 return {
 	{
-		"craftzdog/solarized-osaka.nvim",
+		"folke/tokyonight.nvim",
 		lazy = false,
 		priority = 1000,
 		opts = function()
+			local transparent = true -- set to true if you would like to enable transparency
+
+			local bg = "#011628"
+			local bg_dark = "#011423"
+			local bg_highlight = "#143652"
+			local bg_search = "#0A64AC"
+			local bg_visual = "#275378"
+			local fg = "#CBE0F0"
+			local fg_dark = "#B4D0E9"
+			local fg_gutter = "#627E97"
+			local border = "#547998"
+
 			return {
-				transparent = true,
-				terminal_colors = true,
+				style = "night",
+				transparent = transparent,
 				styles = {
-					comments = { italic = true },
-					keywords = { italic = true },
-					functions = {},
-					variables = {},
-					-- Background styles. Can be "dark", "transparent" or "normal"
-					sidebars = "transparent", -- Set a darker background on sidebar-like windows. For example: `["qf", "vista_kind", "terminal", "packer"]`
-					floats = "transparent",
+					sidebars = transparent and "transparent" or "dark",
+					floats = transparent and "transparent" or "dark",
 				},
-				sidebars = { "qf", "helper" },
-				day_brightness = 0.1, -- Adjusts the brightness of the colors of the **Day** style. Number between 0 and 1, from dull to vibrant colors
-				hide_inactive_statusline = false, -- Enabling this option, will hide inactive statuslines and replace them with a thin border instead. Should work with the standard **StatusLine** and **LuaLine**.
-				dim_inactive = true, -- dims inactive windows
-				lualine_bold = true, -- When `true`, section headers in the lualine theme will be bold
-				-- Change the "hint" color to the "orange" color, and make the "error" color bright red
 				on_colors = function(colors)
-					colors.error = "#ff0000"
+					colors.bg = bg
+					colors.bg_dark = transparent and colors.none or bg_dark
+					colors.bg_float = transparent and colors.none or bg_dark
+					colors.bg_highlight = bg_highlight
+					colors.bg_popup = bg_dark
+					colors.bg_search = bg_search
+					colors.bg_sidebar = transparent and colors.none or bg_dark
+					colors.bg_statusline = transparent and colors.none or bg_dark
+					colors.bg_visual = bg_visual
+					colors.border = border
+					colors.fg = fg
+					colors.fg_dark = fg_dark
+					colors.fg_float = fg
+					colors.fg_gutter = fg_gutter
+					colors.fg_sidebar = fg_dark
 				end,
 			}
-		end,
-
-		init = function()
-			vim.cmd([[colorscheme solarized-osaka]])
 		end,
 	},
 }

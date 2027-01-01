@@ -14,7 +14,7 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
 - **tmux** - Terminal multiplexer.
 - **yazi** - Terminal file manager.
 - **Fish** - Default shell; convenient, but uses a unique configuration style.
-- **Neovim** - Default text editor; built around Lazy.nvim.
+- **Neovim** - Default text editor; built around Lazy.nvim with three switchable presets (`config/nvim` personal default, `config/nvim-craftzdog` with Solarized Osaka, and `config/nvim-josean`).
 - **Visual Studio Code** - Another code editor suitable for collaboration or large projects.
 - **Zed** - Fast AI-native code editor with Vim mode, **Quarto** support, and MCP servers (**GitHub**, **Notion**).
 - **Git** & **GitHub CLI (`gh`)** - Version control and repository workflow.
@@ -59,7 +59,7 @@ I primarily use Ubuntu as my default environment because of its versatility. Mai
   - [Alacritty](https://github.com/alacritty/alacritty) **_(Linux, macOS & Windows)_**
   - [iterm2](https://iterm2.com/) **_(macOS)_**
 - [tmux](https://github.com/tmux/tmux/wiki)
-- [Solarized Osaka](https://github.com/craftzdog/solarized-osaka.nvim)
+- [Solarized Osaka](https://github.com/craftzdog/solarized-osaka.nvim) - Colorscheme used by `config/nvim-craftzdog` and Kitty
 - [Fish shell](https://fishshell.com/)
 - [Fisher](https://github.com/jorgebucaran/fisher) - Plugin manager
 - [Tide](https://github.com/IlanCosman/tide) - Shell theme
@@ -145,8 +145,19 @@ After stowing the configuration, your **Fish** theme may appear very simple beca
 
    Choose the options you want at each step, then type `y` at the end to accept the changes. My theme choices were: `2 1 3 3 1 1 4 2 1 2 3 2 1 2`, followed by `y`.
 
+### Neovim presets (`nvim`, `nvim-craftzdog`, `nvim-josean`)
+
+`scripts/install-macos-linux.sh` stows all three Neovim configurations side by side into `~/.config/`, so you can switch between them anytime using Neovim's built-in `NVIM_APPNAME` mechanism (each preset keeps its own isolated plugins, state, and cache under `~/.local/share/<preset>`):
+
+| Directory | Command / Alias | Description |
+| :--- | :--- | :--- |
+| `config/nvim` | `nvim` | **Personal default** (LazyVim with customized deep-dark `tokyonight-night` theme) |
+| `config/nvim-craftzdog` | `nvim-craftzdog` *(or `NVIM_APPNAME=nvim-craftzdog nvim`)* | **Craftzdog preset** preserving the **Solarized Osaka** theme (`solarized-osaka.nvim` + matching `incline.nvim` highlights) |
+| `config/nvim-josean` | `nvim-josean` *(or `NVIM_APPNAME=nvim-josean nvim`)* | **Josean preset** based on Josean Martinez's configuration |
+
 > [!TIP]
-> If you want to use `config/nvim-josean` as the default **Neovim** configuration, first rename `config/nvim` to another name (for example, `config/nvim-craftzdog`), rename `config/nvim-josean` to `config/nvim`, then stow it. Do the same for **Tmux** by renaming `config/tmux-josean`.
+> - The `nvim-craftzdog` and `nvim-josean` shortcuts are preconfigured in Fish (`config/fish/config.fish`) and Zsh (`config/zsh/.zshrc`).
+> - If you want `config/nvim-craftzdog` or `config/nvim-josean` to be your permanent default `nvim` instead of `config/nvim`, un-stow `~/.config/nvim` and re-stow your preferred preset directly to `~/.config/nvim` (for example: `stow -D -t ~/.config/nvim nvim && stow -t ~/.config/nvim nvim-craftzdog`). Do the same for **Tmux** with `config/tmux-josean`.
 
 > [!TIP]
 > Linux and macOS are ideal environments for coding. So for `C/C++` support in **Neovim**, you only need to type `:Mason`, search for `clangd`, and install it.
@@ -216,7 +227,7 @@ These configurations are optional; use them only when the corresponding tools ar
 ## Windows setup
 
 > [!IMPORTANT]
-> Available only for `config/nvim`, `nvim-josean`, `powershell`, `vim`, `vscode`, and `zed`. The shell referred to here is **PowerShell 7** from the **Microsoft Store**, not the default Windows PowerShell.
+> Available only for `config/nvim`, `config/nvim-craftzdog`, `config/nvim-josean`, `powershell`, `vim`, `vscode`, and `zed`. The shell referred to here is **PowerShell 7** from the **Microsoft Store**, not the default Windows PowerShell.
 
 Make sure you have downloaded all required tools, packages, and dependencies. Windows is not as ideal an environment for coding as Linux or macOS, so this setup may take some time.
 
@@ -264,13 +275,19 @@ Be patient and careful; this process may encounter issues.
 
 ### Neovim setup
 
-Move the `config/nvim` folder to `$env:LOCALAPPDATA`:
+Copy your personal default `config/nvim` folder to `$env:LOCALAPPDATA\nvim`:
 ```powershell
 Copy-Item -Path "~/Documents/dotfiles/config/nvim/*" -Destination "$env:LOCALAPPDATA/nvim" -Recurse -Force
 ```
 
+Optionally copy the other presets side by side to switch between them with `nvim-craftzdog` or `nvim-josean` (preconfigured in `config/powershell/user_profile.ps1` via `$env:NVIM_APPNAME`):
+```powershell
+Copy-Item -Path "~/Documents/dotfiles/config/nvim-craftzdog/*" -Destination "$env:LOCALAPPDATA/nvim-craftzdog" -Recurse -Force
+Copy-Item -Path "~/Documents/dotfiles/config/nvim-josean/*" -Destination "$env:LOCALAPPDATA/nvim-josean" -Recurse -Force
+```
+
 > [!TIP]
-> If you want to use `config/nvim-josean` as the default **Neovim** configuration, first rename `config/nvim` to another name (for example, `config/nvim-craftzdog`), rename `config/nvim-josean` to `config/nvim`, then perform the above step.
+> To use `config/nvim-craftzdog` (with **Solarized Osaka**) or `config/nvim-josean` as the default `nvim` command on Windows, copy that folder's contents directly into `$env:LOCALAPPDATA/nvim` instead.
 
 The steps below are optional; use them only if you need `C/C++` support.
 

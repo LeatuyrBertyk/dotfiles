@@ -42,7 +42,7 @@ fi
 # For others:
 # If not need configure any tool, remove it.
 # If not all, comment five lines below.
-for dir in alacritty fish ghostty git kitty lazygit mise nvim nvim-josean tmux tmux-josean vim wezterm zed; do
+for dir in alacritty fish ghostty git kitty lazygit mise nvim nvim-craftzdog nvim-josean tmux tmux-josean vim wezterm zed; do
   if [ -d "$dir" ]; then
     echo "Linking with $dir..."
     mkdir -p ~/.config/"$dir"

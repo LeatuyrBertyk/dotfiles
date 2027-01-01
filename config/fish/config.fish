@@ -36,6 +36,8 @@ alias rundpsql "sudo docker exec -i postgres-1 psql -U postgres -f"
 
 # command -qv nvim && alias vim nvim
 set -gx EDITOR nvim
+alias nvim-craftzdog "env NVIM_APPNAME=nvim-craftzdog nvim"
+alias nvim-josean "env NVIM_APPNAME=nvim-josean nvim"
 
 set -gx PATH bin $PATH
 set -gx PATH ~/bin $PATH

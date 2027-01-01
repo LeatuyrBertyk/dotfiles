@@ -78,6 +78,14 @@ All bindings below use `<Prefix>` = <kbd>Ctrl</kbd> + <kbd>t</kbd> (configured i
 
 Keybindings below are configured for **Normal** mode unless otherwise noted (see [keymaps.lua](../config/nvim/lua/config/keymaps.lua) and [options.lua](../config/nvim/lua/config/options.lua)).
 
+### Switching presets (`NVIM_APPNAME`)
+
+| Command | Config Directory | Notes |
+| :--- | :--- | :--- |
+| `nvim` | [config/nvim](../config/nvim/) | Personal default (LazyVim without Solarized Osaka) |
+| `nvim-craftzdog` *(or `NVIM_APPNAME=nvim-craftzdog nvim`)* | [config/nvim-craftzdog](../config/nvim-craftzdog/) | Craftzdog preset with **Solarized Osaka** theme |
+| `nvim-josean` *(or `NVIM_APPNAME=nvim-josean nvim`)* | [config/nvim-josean](../config/nvim-josean/) | Josean preset |
+
 ### Windows & tabs
 
 | Shortcut | Action |
