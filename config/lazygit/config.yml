@@ -7,3 +7,33 @@ customCommands:
     output: terminal
 gui:
   mouseEvents: false
+  nerdFontsVersion: "3"
+  border: "rounded"
+  # Josean Martinez (Coolnight / TokyoNight) theme
+  theme:
+    activeBorderColor:
+      - "#44FFB1"
+      - "bold"
+    inactiveBorderColor:
+      - "#547998"
+    searchingActiveBorderColor:
+      - "#24EAF7"
+      - "bold"
+    optionsTextColor:
+      - "#0FC5ED"
+    selectedLineBgColor:
+      - "#143652"
+    inactiveViewSelectedLineBgColor:
+      - "#0b2438"
+    cherryPickedCommitFgColor:
+      - "#24EAF7"
+    cherryPickedCommitBgColor:
+      - "#275378"
+    markedBaseCommitFgColor:
+      - "#011423"
+    markedBaseCommitBgColor:
+      - "#FFE073"
+    unstagedChangesColor:
+      - "#E52E2E"
+    defaultFgColor:
+      - "#CBE0F0"

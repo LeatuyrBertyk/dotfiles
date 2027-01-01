@@ -1,10 +1,4 @@
-# By Josean Martinez
-# Inspired by aura.toml
-
-# [general]
-# import = [
-#   "~/.config/alacritty/themes/themes/coolnight.toml"
-# ]
+# Solarized Osaka Dark (based on craftzdog/solarized-osaka.nvim)
 
 [terminal.shell]
 program = "/usr/bin/zsh"
@@ -37,32 +31,43 @@ style = "Bold"
 family = "PlemolJP Console NF"
 style = "Italic"
 
-# Default colors
+# Default colors (Solarized Osaka Dark)
 [colors.primary]
-background = '#011423'
-foreground = '#CBE0F0'
+background = "#001419"
+foreground = "#839395"
 
-# Colors the cursor will use if `custom_cursor_colors` is true
 [colors.cursor]
-text = "#011423"
-cursor = "#47FF9C"
+text = "#001419"
+cursor = "#839395"
+
+[colors.selection]
+text = "#839395"
+background = "#002c38"
 
 [colors.normal]
-black = "#214969"
-red = "#E52E2E"
-green = "#44FFB1"
-yellow = "#FFE073"
-blue = "#0FC5ED"
-magenta = "#a277ff"
-cyan = "#24EAF7"
-white = "#24EAF7"
+black = "#001419"
+red = "#db302d"
+green = "#849900"
+yellow = "#b28500"
+blue = "#268bd3"
+magenta = "#d23681"
+cyan = "#29a298"
+white = "#9eabac"
 
 [colors.bright]
-black = "#214969"
-red = "#E52E2E"
-green = "#44FFB1"
-yellow = "#FFE073"
-blue = "#A277FF"
-magenta = "#a277ff"
-cyan = "#24EAF7"
-white = "#24EAF7"
+black = "#576d74"
+red = "#db302d"
+green = "#849900"
+yellow = "#b28500"
+blue = "#268bd3"
+magenta = "#d23681"
+cyan = "#29a298"
+white = "#839395"
+
+[[colors.indexed_colors]]
+index = 16
+color = "#c94c16"
+
+[[colors.indexed_colors]]
+index = 17
+color = "#f55350"

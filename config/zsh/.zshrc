@@ -40,6 +40,7 @@ alias dpsql "sudo docker exec -it postgres-1 psql -U postgres"
 alias runsql "sudo docker exec -i postgres-1 psql -U postgres -f"
 
 # Eza (Better ls)
+export EZA_COLORS="uu=1;38;2;255;255;255:gu=1;38;2;255;255;255"
 alias ls="eza --icons=always"
 alias tree="eza --tree --icons"
 alias treefull="eza --tree --icons --long"
